@@ -40,6 +40,8 @@ Where this file and a spec disagree, this file wins — it is newer and it is wh
 
 ## 5. Before you show anything
 
+Run the `screen-check` skill: `tools/screen_lint/screen_lint.py` checks the rows a machine can check (font, middle dots, labels, frame, button colour, sentence count), and a fresh reviewer who did not draw the screens checks the rest against this list.
+
 - [ ] Each screen sits beside its source frame, and every difference is one the project asked for.
 - [ ] Every text node is in Outfit; nothing renders in the system face except the status-bar clock.
 - [ ] One hero, at most three type levels, one accent, one primary action.
