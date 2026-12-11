@@ -77,7 +77,7 @@ child path (`@2.1.0 40×40`), whether it is a sheet over a screen, and what alre
 ## 3. Draft the taps in `flow.json`
 
 `taps` maps a screen to `[what she taps, where it goes]`. A tap is an exact on-screen label (`Show map#3` = the third
-one on the screen, in reading order), `keypad` (the drawn digit keys), or `@path` from the report for an icon-only control. A target is a screen number, `back`, or `dismiss` (close
+one on the screen, in reading order), `keypad` (the drawn digit keys), or `@path` from the report for an icon-only control. Prefer `id:<Paper layer id>` (e.g. `id:3WP-0`) over `@path` for a control with no label: a path breaks silently when a layer is added above it, the id does not. A target is a screen number, `back`, or `dismiss` (close
 this screen's sheet, stay). Set `start` to the first screen. Put presenter cues in `notes` (a tap nobody would guess).
 
 Draft from the screens, in this order of evidence:
@@ -156,6 +156,37 @@ The build finds these in Paper's drawing and makes them work. Anything else is a
 Tapping where nothing is does nothing, as on the phone. `"hints": true` brings back the old flash of every tappable place, for
 a designer who asks for it. A long-press anywhere opens the list of screens. It is the presenter's way to reach a
 state that happens to her, not something she taps.
+
+**The guidance ladder** (P2 · *Never stuck*): `"guide": {"4.01": {"target": ["@0.0.2", "@0.0.3"], "tour": [["@0.0.0", 5000], ["@0.0.3", 3500]], "wait": 6000, "after": 10000, "stuck": "<line>"}}`.
+A tour lights each part in turn while Saathi talks; then the coach mark: the screen dims, the target (or two, for a free
+choice) shows through a ringed hole and bounces, and a finger appears at the screen centre, glides to it and taps. `wait`
+is how long after Saathi's line before the coach mark (0 = a first-time action, coached at once); `after` is how long
+before Saathi steps in. A tap anywhere else, or `after` with no tap, and Saathi says `stuck` (else her line) with her ring
+rippling and the finger glides in again. The target still works through the dim.
+
+**Another language**: `"strings": {"<English line>": "<हिंदी>"}` swaps the app's words on every screen (exact lines;
+Indic lines get line height × 1.15). Taps and guides still name the English labels. `"voice_lang": "hi-IN"` for Saathi.
+
+**A visible switch between flows**: `"switcher": "open"` (in each flow.json) keeps the project's flow switch out as a slim pill at the top centre, labelled by each flow's `switch_label`, for someone testing on the phone. With a `gate` it shows on the start screen and folds to the edge tab once she starts, so it never sits over the app's header.
+
+**Figma screens must look exactly as Figma: use the frame itself** (`"raster": true`). Re-creating a Figma frame as JSX loses
+detail; the lead rejected it ("70 % of screens aren't as per Figma", 2026-11-25). Instead export each frame (a translated
+copy in Figma when the walkthrough is in another language) at 3× with `download_assets`, and let a project script (see
+`projects/tc-less-revamp/walkthrough/raster.py`) crop the drawn status bar and Android bar and write each screen's JSX: the
+picture as the background, a tap area `id="<name>"` over every control the flow uses (each carries a slice of the picture
+with a small margin, and the control's place in the base picture is filled, so the coach press dips the real button), and
+Saathi's Paper ring player (`data-player`) where the frame has her. Taps and guides then name `id:<name>`. A raster flow
+fits the whole frame on the phone (never cut), fades between screens, and paints the space below with the frame's bottom colour.
+
+**Voice needs a tap first**: Chrome on a phone speaks only after a tap on the page. `"gate": "शुरू करें"` opens the flow on
+one button over the first screen; the tap unlocks the voice and starts it. Saathi's player (`data-player`): speaking = the
+ring fills, pause badge; a tap pauses (the ring stops); a tap goes on from that word; done = quiet ring, play badge.
+
+**Paced by the voice**: `"auto": {"1.02": ["1.03", "voice+1200"]}` moves on 1.2 s after Saathi has finished the line.
+`"saathi": {"2.01": "@0.0.16.2"}` marks Saathi where a tap on her goes somewhere else, so she still ripples while she talks.
+
+**Figma exports** sometimes bake the frame's background into a picture (an opaque square behind Saathi or confetti). Key
+it out of the asset (uniform corner colour → transparent) after the export; never redraw the picture.
 
 **Targets are steps**, read left to right: `2.1` push · `back` · `back:0.1` pop to that screen · `~1.10` replace this
 screen (a new state of the same place — no travel; in-flight sheets swap in place) · `dismiss` / `sheet` close or

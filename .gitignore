@@ -1,6 +1,9 @@
 .DS_Store
 __pycache__/
 
+# Row pictures of the Master board (references/master/README.md): unreleased screens, local only.
+references/master/rows/
+
 # Third-party reference screenshots (Mobbin, Pinterest, Dribbble, other apps).
 # CLAUDE.md: internal only — never published. The repo is public, so the images
 # stay on this machine; each read's .md (the translation) is committed.
@@ -29,3 +32,12 @@ projects/hood-shift-change/reads/promo-card-status-banner/reference-*
 projects/payouts-revamp/reads/sheet-many-updates/*.*
 projects/payouts-revamp/reads/earnings-breakdown/*.*
 !**/*.md
+
+# Current-library frame assets (icons, illustrations, flattened backdrops exported from the working Figma
+# files). Unreleased designs: kept on this machine only while the repository is public. The index
+# (references/current/README.md) is committed; the assets are re-downloadable from Figma by node id.
+references/current/assets/
+
+# TC-less revamp: Figma exports used by the Paper import (33 MB; same rule as references/current/assets/ —
+# re-downloadable from Figma by the node ids in projects/tc-less-revamp/BUILD.md).
+projects/tc-less-revamp/assets/

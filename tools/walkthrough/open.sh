@@ -7,7 +7,7 @@ PROJECT=$1; FLOW=$2
 [ -z "$FLOW" ] && { echo "usage: open.sh <project> <flow>"; exit 1; }
 HERE=$(cd "$(dirname "$0")" && pwd); ROOT=$(cd "$HERE/../.." && pwd)
 [ -f "$ROOT/projects/$PROJECT/walkthrough/$FLOW/index.html" ] || { echo "Not built yet: run walkthrough.py build $PROJECT $FLOW"; exit 1; }
-SDK=${ANDROID_HOME:-$HOME/Library/Android/sdk}; ADB=$SDK/platform-tools/adb; PORT=8765
+SDK=${ANDROID_HOME:-$HOME/Library/Android/sdk}; ADB=$SDK/platform-tools/adb; PORT=${WALKTHROUGH_PORT:-8765}   # WALKTHROUGH_PORT when 8765 is busy
 LOGS=${TMPDIR:-/tmp}
 
 if ! curl -s -o /dev/null "http://127.0.0.1:$PORT/"; then
@@ -17,7 +17,8 @@ fi
 if ! "$ADB" devices | grep -q "^emulator-"; then
   AVD=${WALKTHROUGH_AVD:-$("$SDK/emulator/emulator" -list-avds | head -1)}
   echo "Booting $AVD…"
-  nohup "$SDK/emulator/emulator" -avd "$AVD" -no-snapshot-save -no-boot-anim > "$LOGS/walkthrough-emulator.log" 2>&1 &
+  # the Mac's webcam as the phone's front camera, so a flow with "camera" shows the person holding it
+  nohup "$SDK/emulator/emulator" -avd "$AVD" -no-snapshot-save -no-boot-anim -camera-front webcam0 > "$LOGS/walkthrough-emulator.log" 2>&1 &
 fi
 "$ADB" wait-for-device
 until [ "$("$ADB" shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done

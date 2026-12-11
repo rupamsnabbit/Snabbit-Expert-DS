@@ -25,6 +25,8 @@ The test for any line: **would you say this to a colleague, out loud, at her doo
 
 ## 2. Grammar and typography of copy
 
+**These rules are for strings that are new.** A label that already exists on a current screen keeps its wording and its case (*Complete Job*, *TIME LEFT*, *Remaining Payout*) — current Figma wins (`CLAUDE.md` § The visual law, 2026-11-13). The sentence-case and middle-dot rows below are the September proposal: they are not applied to existing labels, and a new string beside existing ones takes the case of its neighbours and no middle dot (`principles/CRAFT.md` § Words).
+
 | Rule | Do | Don't | Why |
 | --- | --- | --- | --- |
 | Sentence case everywhere | *Accept job* · *Time left* | *Accept Job* · *TIME LEFT* | Indic scripts have no case; caps make English the odd one out (P9). The shipped *ACCEPT IN* small caps is retired (`timer.md`). |
@@ -158,7 +160,7 @@ Rules of the road: numerals stay Latin in every language; brand words (*Snabbit*
 | Coins · Red cards | points, rewards, penalties, strikes | The two reward-layer currencies; always with the asset |
 | Bonus | incentive, karma, adjustment | Additions to base pay; *Adjustments* is never a deduction label |
 | SOS | emergency, panic, alert | The safety trigger |
-| Shield | safety mode, monitoring, recording mode | The in-job safety feature — see the Kavach note |
+| Kavach | safety mode, monitoring, recording mode, Shield (on a screen) | The in-job safety feature, *Snabbit Kavach* — see the note below |
 | Saathi | support chat, help desk, bot | The chat; *Help* is the call |
 | Hub | centre, office, branch | The physical training / support location |
 | Code (OTP) | OTP, PIN, passcode | *Enter the code Radhika gives you* |
@@ -167,7 +169,7 @@ Rules of the road: numerals stay Latin in every language; brand words (*Snabbit*
 | Time left · Overtime | remaining, extra time, ETA | Timer labels |
 | A friend · **Saheli** | referral, referee, lead, contact | The friend she brings to Snabbit. *Saheli* is the shipped word (*Refer Saheli* tab) and the Hindi / Marathi UI word; English copy says *a friend*; Kannada uses its own word. Never *Refer Saheli* as an English Button — the verb is *Invite on WhatsApp* (`promo-card.md`, 2026-09-24) |
 
-**Open decision — Kavach or Shield.** The shipped product calls the feature *Snabbit Kavach*; `PRINCIPLES.md` says *Shield*; `shield-card.md` uses *Shield* in the UI and *Kavach* as the feature's proper name. Recommendation: **Kavach** as the name she hears and sees (it is what the Hub calls it and it is a word in her language), *Shield* as the component name in code and specs. Needs the design lead's yes; then one pass through `shield-card.md`, `patterns/after-sos.md` and the vocabulary table.
+**Decided 2026-11-13 — Kavach.** The current screens say *Snabbit Kavach*, and current Figma wins (`CLAUDE.md` § The visual law): **Kavach** is the name she hears and sees; *Shield* stays as the component name in code and specs. The vocabulary table in `PRINCIPLES.md` is updated. Still to do: one pass through `shield-card.md` and `patterns/after-sos.md` to change the on-screen strings.
 
 ---
 
@@ -206,6 +208,6 @@ Run before a string enters a spec or a build. Rows 15–16 of the component chec
 
 - [ ] Every component spec's *Content* section cites this page instead of restating rules.
 - [ ] The lint W1 list matches § 9's first two groups.
-- [ ] The Kavach / Shield decision is made and applied.
+- [x] The Kavach / Shield decision is made (Kavach, 2026-11-13). Applying it to `shield-card.md` and `patterns/after-sos.md` is open.
 - [ ] A four-language glossary (§ 8 in हिन्दी · ಕನ್ನಡ · मराठी) is filled in by the Hub trainers and kept beside this page.
 - [ ] The first ten Stable components have every string through § 7.

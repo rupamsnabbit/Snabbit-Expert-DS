@@ -329,3 +329,53 @@ From `projects/payouts-revamp` (monthly payout visibility, early payout visibili
 
 **Revisit if.** Field review shows blue read as a link or as "nothing is happening".
 
+## 2026-11-13 — Current Figma is the visual law; the specs are proposals where they differ
+
+**Decision.** How a screen looks is decided by the team's current Figma screens — *Expert (Sahil)* `KiQaNqLFaH1orma4Uf7hzU` and *Expert App (Rupam)* `cIAH24e13VZJu31OmiMWrj`, registered in `references/SCREENS.md` § *Current working files* — not by the component specs. Order of precedence becomes: the design lead's instruction → current Figma (look) → `principles/` (behaviour) → `tokens/` → `CLAUDE.md`. Every first drawing of a screen is an import of the nearest current frame, checked against its screenshot, with only the project's change made on it. *Kavach* is the on-screen name of the safety feature; *Shield* stays as a component name only.
+
+**Why.** An audit on 2026-11-13 found all 45 component specs still *Proposed* and written almost entirely on 7–8 September as a reform of the app, while the design lead reviews work against the current Figma. The two disagree on frame (393 × 852 and a 20 margin, against 360 × 800 and 16), case (Title Case actions and caps labels, against sentence case), type (Bold and 10 px exist), surfaces (gradient heroes and soft shadows, against flat), icons (filled glyphs in discs, against Phosphor `regular`) and words (*Kavach*, *Login*, *Your Hotspot*). Screens drawn from the specs were rejected whole on 2026-10-12, 2026-10-13 and 2026-11-04 as not looking like the app. The rules that did work were held only in one machine's session notes; they are now `principles/CRAFT.md`.
+
+**Consequence.** `CLAUDE.md` gains § *The visual law* and its hard rules on build order, tokens, icons, vocabulary and copy are rewritten; `AGENTS.md` is brought back in line. The build plan starts with a *From* map (screen → current frame → what changes) and lists region rows only for what is changed or new (`projects/_template/BUILD.md`, the `prd` skill). `foundations/content.md` § 2 applies to new strings only. The reading rule changes from *every spec, every time* to *the nearest frame, then the specs the change touches*. A departure in a spec's *What changes* table is a proposal and is not drawn unless the lead asks. This **overrides, without yet rewriting**: the 2026-09-07 *Phosphor Icons only* decision for icons that exist in a current frame; sentence case and the middle dot in `content.md`; the flat-surface rule in `DESIGN_TOKENS.md`; the 360 × 800 drawing baseline (it stays the device check, P8).
+
+**Still to do.** Re-derive `tokens.json` from the Figma library with its names, adding what the screens use and the set lacks (gradients, shadows, `Small/10`, Bold, the caps label). Build a Paper library file of imported current frames that every project file is cloned from. Re-read each spec against the current files and mark it *matches* or *differs*. Apply *Kavach* to `shield-card.md` and `patterns/after-sos.md`.
+
+**Revisit if.** The package ships a component whose look differs from Figma — then the package is what experts see and the lead decides which moves.
+
+## 2026-12-11 — The Master board is the first reference for every screen
+
+**Decision.** *Expert App (Master)* `crIpLr3EAN0l6U9s7HerTj`, page *All flows* `24:2`, is where any work on a screen starts. The design lead built it for the founder as the one place that shows every current screen of the app, and said of it: "this is somewhat like the bible". It decides **which screens the app has and which version of each is the current one**. It is indexed row by row in `references/master/README.md` (29 rows, 201 screens, read 2026-12-11).
+
+**Why.** Until now the current app was spread over six Figma files, and finding the current version of a screen meant knowing which file was newest for that stage. The 2026-11-13 decision named two working files as the visual law, but neither holds the whole app: signup, training, go live, tiers, referral and the rate card live elsewhere. The Master is the first file that has all of it in one order.
+
+**Consequence.** `CLAUDE.md` § *The visual law*, § *Read before doing anything*, § *Before you draw a screen* and § *Figma* point at the Master first; `AGENTS.md` matches; `references/SCREENS.md` gains § *The Master*. The order of sources for a screen's look is now: the Master board → the working files (*Expert (Sahil)*, *Expert App (Rupam)*) for a screen the Master lacks or a newer version → the older files. The page *Sources (Not to refer)* is never read.
+
+**Where the Master and a working file disagree.** The agent's reading, not yet the lead's ruling: the working files are where new work is drawn, so they can be ahead of the Master for a screen being redesigned (Check In, Job In Progress and the attendance sheets were, on 2026-11-30). The rule written into `CLAUDE.md` is therefore *say so in one line and ask*, in neither file's favour. If the lead rules that the Master always wins, or that it is updated the day a redesign is approved, change that sentence.
+
+**Still to do.** The gaps listed in `references/master/README.md` § *Known gaps* (seven slots that are pictures, the 360 × 800 hood-change row, the second Go live page, the four-tab and five-tab Home). Import the Master's most used frames into the Paper *Current library*. Re-read the board when rows change.
+
+**Revisit if.** The Master stops being kept up to date; then the working files are the law again and this entry is closed.
+
+## 2026-11-25 — Never stuck: a coach mark at 10 s, then Saathi
+
+**Decision.** Wherever the expert has to act to move on, the app helps the moment she stops. After 10 s with the next
+action not taken, the **coach mark** appears at once: the screen dims, the action is lifted and highlighted, it
+bounces and a finger taps it (for a yes / no choice both answers bounce and the finger moves between them). After 10 s
+more, **Saathi** talks — the *Saathi final* player (`cIAH24e13VZJu31OmiMWrj` › *Saathi final*) ripples while Saathi asks,
+aloud, to be tapped, with no words on screen (the lead, same day: *"no need to show text, keep it simple, make it ripple,
+because she'll be talking"*); a tap on Saathi says the instruction again and shows the coach mark.
+The first time she meets Saathi (TC-less training intro) she is told that a tap on Saathi helps whenever she is stuck,
+and the first *Start Training* is coached at once. Recorded in `principles/PRINCIPLES.md` P2 § *Never stuck*.
+
+**Why.** The design lead (2026-11-25): *"if its a next action or a cta, highlight and make the cta bounce and put a
+finger, anywhere they are not able to go to the next step, help them … if we see a delay of like 10s … immediately
+coach mark … and if there's no action, just encourage them to click on the mascot."* Experts in TC-less training stop
+on a screen and wait for someone to show them; there is no trainer in the room.
+
+**Consequence.** Overrides `foundations/motion.md` on two lines (no bounces; no idle animation) for the guidance ladder
+only, and supersedes the TC-less project's earlier ladder (ring at 6 s, finger at 12 s, help screen). Asks of core:
+`timeout.coachMark` 10000 and `timeout.saathiNudge` 10000 in `tokens.json`; a `motion.bounce` duration and easing; the
+finger asset in `foundations/assets.md`; Saathi's fixed seat and *tap me* state in `components/coachmark.md` (or a new
+`saathi.md`). Until they land, the TC-less Figma prototype carries the values as drawn.
+
+**Revisit if.** Expert tests show 10 s is too soon (she was still reading or listening) or the bounce is read as an
+error.

@@ -4,6 +4,23 @@ What is done and what is left, against the 49-component core set in `audit/BENCH
 
 ---
 
+## Catching up with the current Figma (from 2026-11-13) — first
+
+The visual law (`DECISIONS.md` 2026-11-13, `CLAUDE.md` § The visual law) makes the current Figma screens the source of how the app looks. Until the items below are done, the specs and tokens describe the September proposal, not the app.
+
+| # | Work | State |
+| --- | --- | --- |
+| 1 | The law in `CLAUDE.md` / `AGENTS.md`; the two files registered in `references/SCREENS.md`; `principles/CRAFT.md` | **Done** 2026-11-13 |
+| 2 | **Paper library file** — *Snabbit · Current library*: 15 current frames imported exactly, each checked against its Figma render (`references/current/README.md`; recipe in `references/current/IMPORT.md`); every project file is cloned from it | **Done** 2026-11-13 — still missing: an earnings month and day, a payout sheet, an onboarding form, OTP, a Saathi voice screen |
+| 2a | **The Master board registered** — Figma *Expert App (Master)*, every current screen in 29 rows, indexed in `references/master/README.md` and named first in `CLAUDE.md` (`DECISIONS.md` 2026-12-11) | **Done** 2026-12-11 — still open: the gaps in that file's *Known gaps*; importing its most used frames into the Paper library |
+| 3 | **Tokens re-derived from the Figma library** — its names, plus gradients, shadows, `Small/10`, Bold, the caps label; Paper re-exported the same day | To do |
+| 4 | **Read the rest of the two files** — 12 pages of *Expert (Sahil)* and 2 of *Expert App (Rupam)* are only listed | To do |
+| 5 | **Each spec marked against current** — *matches* or *differs*, with the frame it was checked against; a spec that differs is rewritten to the frame or kept as a labelled proposal | To do — 45 specs |
+| 6 | *Kavach* applied to `shield-card.md` and `patterns/after-sos.md` | To do |
+| 7 | Repository visibility — `main` is public and carries PRDs and unreleased screens | Awaiting the design lead |
+
+---
+
 ## Done — 60 pages · 53 of 53 core components + 2 compositions + 12 patterns
 
 | # | Page | Covers | Status |

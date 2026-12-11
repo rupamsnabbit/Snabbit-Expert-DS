@@ -70,8 +70,43 @@ Rules
 - Everything on the screen either helps her decide to take the action or is removed — including things that are true and related but not needed for this step (P1 · *Related is not needed*).
 - Where two outcomes are both legitimate (accept / decline), the safer or more common one is primary; the other is secondary and placed away from it, not mirrored beside it.
 
+**Never stuck — the guidance ladder** (the design lead, 2026-11-25; `DECISIONS.md`). Wherever she has to act to move
+on, the app helps her the moment she stops moving. Two rungs, the same on every screen:
+
+1. **Coach mark at 10 s.** If the next action has not been taken 10 s after the screen settles, the coach mark
+   appears at once: the screen dims, the next action is lifted out of the dim and highlighted, it **bounces**, and a
+   **finger** taps it. The finger appears at the centre of the screen, where her eyes are, and glides to the action
+   before it starts tapping (the lead, 2026-11-25). When the action is a choice (yes / no), one light goes around both answers as a group and the finger
+   moves between them, pressing each for the same time — never one lit on its own, never the finger resting on one, which
+   reads as "tap this one" (the lead, 2026-11-25).
+2. **Saathi at 10 s more.** If she still does nothing, Saathi talks: the *Saathi final* player ripples while Saathi
+   asks, aloud, to be tapped. No words on screen — she is listening, not reading. A tap on Saathi always helps: Saathi says what to do again and shows the coach mark. Saathi is the one place she can go when she
+   is stuck, so she is told this the first time they meet (the training intro), and Saathi is on every screen where
+   she has to act — except a question screen, where the question itself plays on a loop and is the voice (the lead,
+   2026-11-25).
+
+**On a question, Saathi explains before she waits** (the lead, 2026-11-25). The picture is lit (everything else dimmed)
+for as long as Saathi talks — the answers are never lit one by one (the lead, 2026-11-25: one answer lit, or lit first,
+reads as "tap this one"). The light follows her voice, not a clock. When she has finished, the screen is clean — a question is never lit all the time, a constant light
+reads as pressure (the lead, 2026-11-25). The answers are nudged now and then: 5 s after she finishes, one light goes
+around both answers as a group and the finger moves between ✕ and ✓, pressing each for the same time, for about 5 s;
+then the screen is clean again for 10 s, and the nudge comes back. Every second nudge, Saathi asks the question again,
+and the light stays until she has asked. A tap anywhere else brings a nudge at once. After a wrong answer, *वीडियो फिर से देखें* starts pale and fills with red, left to right, over 6 s;
+when it is full and Saathi has finished, the video plays again by itself (a tap goes at once) — no coach mark on top (the
+lead, 2026-11-25). **A wrong tap is answered with the finger, on every screen that has an action** (the lead, 2026-11-26):
+a tap anywhere that is not an action brings the dim and the finger to the right next action at once — before Saathi
+has finished, in the quiet between nudges, and on the filling red button. Saathi says where to tap only if she is not
+mid-line; her line is never cut. Any other real action on the screen still works under the dim. Every answer can be
+tapped at every step.
+
+A first-time action is coached from the start, without the wait: the first *Start Training* has the finger on it as
+soon as Saathi has been introduced. Nothing nudges while a video plays or Saathi speaks; the 10 s counts from the
+moment she could act. The ladder needs the timeout and motion tokens listed in `DECISIONS.md` 2026-11-25.
+
 Checks
 
+- [ ] Does every screen with a next action have its coach-mark state (dimmed, highlighted, bouncing, finger) and its Saathi state drawn?
+- [ ] Is Saathi on this screen, and does a tap on Saathi help?
 - [ ] Can you name the one action this screen exists for?
 - [ ] Is it reachable with the thumb of the hand holding the phone?
 - [ ] Is anything on the screen not helping her take that action?
@@ -262,7 +297,7 @@ Every new component, before it is merged, answers yes to all of these. Machine-c
 
 ## Vocabulary
 
-Use these words everywhere — UI, code, docs, training. Do not introduce synonyms.
+Use these words everywhere — UI, code, docs, training. Do not introduce synonyms. **A word already on a current screen is the word** (`CLAUDE.md` § The visual law): if this table and a current frame disagree, the frame is right and this table is updated.
 
 | Say | Not | Notes |
 | --- | --- | --- |
@@ -271,13 +306,14 @@ Use these words everywhere — UI, code, docs, training. Do not introduce synony
 | Shift | slot, session | The block of hours she has chosen to work. Describe a shift by its hours a day and its times (*8 hrs a day*, *9 am – 5 pm*). *Full time*, *Part time* and *Smart Shift* are internal words and never reach her: say *8 hrs a day* (2026-10-01) |
 | Hood | cluster, zone, locality, area (for this level) | Where she works, named by its landmark and sector (*Kudlu Gate*, *Near Forum Mall · 6th Sector*). Used as *My hood*, *Change my hood*, *Your hood now* |
 | Area | *Near your home* as a list heading | The bigger place a hood sits in (*Koramangala*, *Bommanahalli*). Used only as a list heading or a card's second line |
-| Check in / Check out | login, punch, attendance | Arriving at / leaving a customer's home |
+| Login / Logout | sign in, start shift, punch | Starting and ending her working day (*Login*, *Login by 6:50 AM*, *Late Login*, *Emergency Logout*, *Auto Logout*). The word on the current screens (2026-11-13) |
+| Check in / Check out | login, punch, attendance | Arriving at / leaving a customer's home. Not the same as Login |
 | Earnings | income, wallet balance | What she has earned |
 | Payout | settlement, transfer | Money reaching her bank |
 | Tier | level, rank, badge | Bronze / Silver / Gold etc. |
 | Streak | run, chain | Consecutive on-time or attended days |
 | SOS | emergency, panic | The safety trigger |
-| Shield | safety mode, Kavach | The in-job safety feature set |
+| Kavach | safety mode, Shield (on a screen) | The in-job safety feature set — *Snabbit Kavach* on every screen. *Shield* remains the component name in specs and code only (decided 2026-11-13) |
 | Hub | centre, office | The physical training / support location |
 | Cover · You are covered | policy, plan, scheme | The free health insurance. *Insurance* itself is fine — बीमा (Hindi/Marathi) and ವಿಮೆ (Kannada) are everyday words |
 | The person who gets the money | nominee, beneficiary | *Nominee* has no everyday equivalent in any of her languages; it stays in code and the insurer's forms, never on a screen |

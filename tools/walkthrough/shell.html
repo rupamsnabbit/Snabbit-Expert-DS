@@ -51,22 +51,79 @@ input.typed::placeholder { color: var(--color-text-tertiary); opacity: 1; }
 #menu button b { width: 44px; flex-shrink: 0; font-weight: var(--font-weight-semibold); color: var(--color-text-secondary); }
 #menu button.on { background: var(--color-brand-subtle, var(--color-bg-brand-subtle)); }
 /* Saathi talking (voice-prompt.md): the control that says the line pulses while it speaks */
-[data-go="voice"].speaking { animation: talk 900ms var(--easing-enter) infinite; border-radius: 50%; }
+[data-go="voice"].speaking, [data-saathi].speaking { animation: talk 900ms var(--easing-enter) infinite; border-radius: 50%; }
+/* Saathi's ring player (a voice control drawn as a ring + avatar + two badges): the ring fills as she talks; when she
+   has finished, the ring is full, the replay badge shows and a soft glow invites a replay. No pulse on top of it. */
+[data-go="voice"].ring.speaking { animation: none; }
+[data-go="voice"].ring.done { box-shadow: 0 0 18px 3px color-mix(in srgb, var(--color-pink-600) 45%, transparent), 0 0 6px 1px color-mix(in srgb, var(--color-pink-600) 25%, transparent); border-radius: 50%; }
+/* The guidance ladder (P2 · Never stuck): a dim with a ringed hole over the action, the action bouncing, a finger */
+.screen > .g-layer { position: absolute; left: 0; top: 0; z-index: 40; }
+.g-dim { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }   /* its own layer: drawn once, not under every press */
+.g-hole { position: absolute; pointer-events: none; box-shadow: 0 0 0 4.2px var(--color-pink-200, #FBC9DF); }
+.g-finger { position: absolute; width: 96px; height: 96px; pointer-events: none; will-change: transform; }   /* no filter: a moving filter repaints every frame on a phone */
+[data-go="voice"].speaking { position: relative; z-index: 41; }
 @keyframes talk { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand, #E91E63) 45%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
 /* Flow switcher: the project's other flows, for the presenter (not part of the app) */
-#flows { position: fixed; top: 50%; left: 0; transform: translateY(-50%); z-index: 9; display: flex; align-items: center; gap: 2px; padding: 3px;
-  border-radius: 0 999px 999px 0; background: rgba(17, 24, 39, 0.72); backdrop-filter: blur(6px); font: 500 11px/1 Outfit, system-ui, sans-serif; }
+#flows { position: fixed; top: 50%; left: 0; transform: translateY(-50%); z-index: 61; display: flex; align-items: center; gap: 2px; padding: 3px;
+  border-radius: 0 999px 999px 0; background: rgba(17, 24, 39, 0.72); font: 500 11px/1 Outfit, system-ui, sans-serif; }
 #flows .tab { width: 10px; height: 28px; display: grid; place-items: center; color: rgba(255,255,255,.8); font-size: 10px; cursor: pointer; }
 #flows:not(.open) a { display: none; }
+/* flow.json "camera": the drawn camera picture becomes the phone's front camera; the drawn picture stays as the fallback */
+[data-camera] { isolation: isolate; }
+.cam { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+video.cam { object-fit: cover; transform: scaleX(-1); }
+div.cam { background-size: cover; background-position: center; }
+/* Case switcher: which result the check returns, for the presenter (not part of the app) */
+#cases { position: fixed; top: 50%; right: 0; transform: translateY(-50%); z-index: 9; display: flex; align-items: center; gap: 4px; padding: 3px;
+  border-radius: 14px 0 0 14px; background: rgba(17, 24, 39, 0.72); font: 500 12px/1.2 Outfit, system-ui, sans-serif; color: #fff; max-height: 86vh; }
+#cases .tab { width: 12px; align-self: stretch; min-height: 28px; display: grid; place-items: center; color: rgba(255,255,255,.8); font-size: 10px; cursor: pointer; }
+#cases .list { display: none; flex-direction: column; overflow-y: auto; max-height: 84vh; padding: 4px 6px 4px 0; }
+#cases.open .list { display: flex; }
+#cases button { all: unset; cursor: pointer; padding: 7px 10px; border-radius: 8px; white-space: nowrap; color: rgba(255,255,255,.85); }
+#cases button.on { background: rgba(255,255,255,.18); color: #fff; font-weight: 600; }
 #flows a { padding: 7px 10px; border-radius: 999px; color: rgba(255, 255, 255, 0.75); text-decoration: none; }
 #flows a.on { background: #fff; color: #111827; }
+/* flow.json "switcher": "open" — the switch stays out as two clear buttons, for the person testing it */
+#flows.big { top: 4px; left: 50%; transform: translateX(-50%); flex-direction: row; gap: 2px; border-radius: 999px; padding: 3px; font: 600 11px/1 Outfit, system-ui, sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+#flows.big .tab { display: none; }
+#flows.big a { padding: 6px 10px; color: #fff; text-align: center; border-radius: 999px; }
+#flows.big a.on { color: #111827; }
 #menu .flows { display: flex; gap: 8px; padding: 0 var(--space-6, 24px) var(--space-4, 12px); }
 #menu .flows a { flex: 1; text-align: center; padding: 10px 0; border-radius: 12px; border: 1px solid var(--color-border, #EAECF0); color: var(--color-text-primary, #101828);
   text-decoration: none; font: 500 14px/1.2 Outfit, system-ui, sans-serif; }
 #menu .flows a.on { background: var(--color-brand-subtle, #FDF2F8); border-color: var(--color-brand, #EC1C7A); }
+/* Saathi's ring player as Paper draws it (Hood & shift · Saathi, "Her face is the play button"): speaking = pink ring
+   fills, pause badge; paused = the ring stops (lighter), play badge; done / not yet = quiet track, white play badge. */
+[data-player] { cursor: pointer; }
+[data-player].speaking { animation: none !important; box-shadow: none !important; }
+[data-player] [data-arc] { opacity: 0; transition: stroke var(--motion-standard); }
+[data-player][data-state="talk"] [data-arc] { opacity: 1; stroke: var(--color-bg-brand); }
+[data-player][data-state="paused"] [data-arc] { opacity: 1; stroke: var(--color-pink-300); }
+[data-player] [data-badge] { background: var(--color-bg-primary); border-color: var(--color-pink-200) !important; }
+[data-player] [data-badge] path { fill: var(--color-icon-brand); }
+[data-player] [data-icon="pause"] { display: none; }
+[data-player]:is([data-state="talk"], [data-state="paused"]) [data-badge] { background: var(--color-bg-brand); border-color: var(--color-bg-primary) !important; }
+[data-player]:is([data-state="talk"], [data-state="paused"]) [data-badge] path { fill: var(--color-text-inverse); }
+[data-player][data-state="talk"] [data-icon="pause"] { display: block; }
+[data-player][data-state="talk"] [data-icon="play"] { display: none; }
+/* Tap to start: the phone lets a page speak only after a tap on it */
+#gate { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  background: color-mix(in srgb, var(--color-bg-inverse, #111827) 72%, transparent); }
+#gate [data-player] { position: relative !important; left: auto !important; top: auto !important; }
+#gate button { all: unset; box-sizing: border-box; min-width: 220px; height: 56px; padding: 0 32px; border-radius: 12px; text-align: center;
+  background: var(--color-bg-brand); color: var(--color-text-inverse); font: 600 18px/56px 'Noto Sans Devanagari', Outfit, system-ui, sans-serif; }
 .confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 @media (prefers-reduced-motion: reduce) { .screen, [data-sheet], [data-scrim] { animation: none !important; transition: none !important; } }
 </style>
+<script>
+// A picture that failed to arrive (a dropped request on the Wi-Fi) is asked for again, up to three times. Set up before
+// the screens are parsed, so a failure during the first load is caught too.
+addEventListener('error', e => {
+  const i = e.target; if (!(i instanceof HTMLImageElement)) return;
+  const n = +(i.dataset.retry || 0); if (n >= 3) return; i.dataset.retry = n + 1;
+  setTimeout(() => { i.src = i.src.replace(/[?&]r=\d+$/, '') + (i.src.includes('?') ? '&' : '?') + 'r=' + Date.now(); }, 400 * (n + 1));
+}, true);
+</script>
 </head>
 <body>
 <div id="app">
@@ -80,16 +137,33 @@ const order = Object.keys(screens);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T = { standard: 200, slow: 300 };
 const EASE = { enter: 'cubic-bezier(0, 0, 0.2, 1)', exit: 'cubic-bezier(0.4, 0, 1, 1)' };
+const VOICE_REPEAT = __VOICE_REPEAT__, SWITCH_OPEN = __SWITCH_OPEN__, RASTER_H = __RASTER_H__, GATE = __GATE__;
 const W = __W__, HINTS = __HINTS__, LISTS = __LISTS__, TRAILS = __TRAILS__, VOICE_LANG = '__VOICE_LANG__', SIBLINGS = __SIBLINGS__;
+// flow.json "cases": which result the check returns. Picking one restarts at its "restart" target; each "~case:<fallback>"
+// step then takes the case's next screen, and the fallback once its screens are used up.
+const CASES = __CASES__;
+let caseQueue = [];
+const caseStep = st => { const m = /^(~?)case:(.+)$/.exec(st); return m ? m[1] + (caseQueue.length ? caseQueue.shift() : m[2]) : st; };
 let current = null;
 
 // Fit the artboards to this phone
 function size() {
+  if (RASTER_H) {                                    // a picture of the frame: the whole frame on the phone, never cut
+    const z = Math.min(innerWidth / W, innerHeight / RASTER_H);
+    app.style.zoom = z; app.style.height = RASTER_H + 'px';
+    app.style.marginLeft = Math.max(0, (innerWidth / z - W) / 2) + 'px';
+    return;
+  }
   const z = innerWidth / W;
   app.style.zoom = z;
   app.style.height = (innerHeight / z) + 'px';
 }
 addEventListener('resize', size); size();
+// a picture taller than the phone (flow.json "raster_h" is the usual frame): its screen scrolls, like the app's own page
+if (RASTER_H) document.querySelectorAll('.screen').forEach(s => {
+  const r = s.querySelector(':scope > [data-raster]');
+  if (r && parseFloat(r.style.height) > RASTER_H + 8) { s.style.overflowY = 'auto'; s.style.overflowX = 'hidden'; s.dataset.tall = ''; }
+});
 
 const sheetOf = s => s && s.querySelector(':scope > div > [data-sheet]');
 const scrimOf = s => s && s.querySelector(':scope > div > [data-scrim]');
@@ -100,6 +174,8 @@ function statusColour(s) {
   probe.style.color = s.dataset.bg; document.body.appendChild(probe);
   const c = getComputedStyle(probe).color; probe.remove();
   document.querySelector('meta[name=theme-color]').content = c;
+  const r = s.querySelector(':scope > [data-raster]');   // below a picture of the frame: the colour of its bottom edge
+  if (r) { document.documentElement.style.background = r.dataset.bottom; document.body.style.background = r.dataset.bottom; }
 }
 
 let seen = {}, tick = 0;
@@ -112,19 +188,23 @@ async function show(id, dir) {
   next.hidden = false;
   [sheetOf(next), scrimOf(next)].forEach(el => el && (el.style.visibility = ''));
   next.querySelectorAll('[data-scroll]').forEach(el => el.scrollTop = 0);
+  next.scrollTop = 0;
+  if (next.dataset.scrollY) setTimeout(() => { if (current === next) next.scrollTo({ top: +next.dataset.scrollY, behavior: reduce ? 'auto' : 'smooth' }); }, +(next.dataset.scrollMs || 500));
   statusColour(next);
   enter(next);
   next.getAnimations({ subtree: true }).forEach(a => a.cancel());
   const nextSheet = sheetOf(next), prevSheet = sheetOf(prev);
   next.style.zIndex = 2; if (prev) prev.style.zIndex = 1;
 
-  if (dir === 'replace' && prev && (prevSheet && nextSheet || !prevSheet && !nextSheet)) {   // same place, new state: no travel
+  const still = (dir === 'replace' || RASTER_H) && prev && (prevSheet && nextSheet || !prevSheet && !nextSheet);
+  if (still) {                                       // same place, new state (or a picture of a frame: a sheet is in the picture): no travel
     if (!nextSheet) await anim(next, [{ opacity: 0 }, { opacity: 1 }], T.standard, EASE.enter);
   } else if (prevSheet) {                            // a sheet leaves the way it came
     await Promise.all([anim(prevSheet, [{ transform: 'none' }, { transform: 'translateY(100%)' }], T.standard, EASE.exit),
                        anim(scrimOf(prev), [{ opacity: 1 }, { opacity: 0 }], T.standard, EASE.exit)]);
   }
-  if (nextSheet) {                                   // a sheet rises over the screen it belongs to
+  if (still) {                                       // done: it faded in where it is
+  } else if (nextSheet) {                            // a sheet rises over the screen it belongs to
     const base = prev && !prevSheet && dir !== 'back' ? anim(next, [{ opacity: 0 }, { opacity: 1 }], T.standard, EASE.enter) : Promise.resolve();
     await Promise.all([base,
       anim(nextSheet, [{ transform: 'translateY(100%)' }, { transform: 'none' }], T.slow, EASE.enter),
@@ -173,7 +253,7 @@ function choose(go, when) {
 }
 function navigate(target, already = 0) {          // already: entries the phone's back has popped already
   let s = stack.slice(), dir = 'forward';
-  for (const st of target.split(' ')) {
+  for (const st of target.split(' ').map(caseStep)) {
     if (st.startsWith('chip:')) { pendingChip = st.slice(5).replace(/_/g, ' '); continue; }
     if (st === 'dismiss') return dismiss();
     if (st === 'sheet') return raise();
@@ -638,7 +718,7 @@ function fillField(s) {
 let autoTimer = null;
 function autoStep(s) {
   clearTimeout(autoTimer);
-  if (!s.dataset.auto) return;
+  if (!s.dataset.auto || s.dataset.autoVoice || s.dataset.autoVideo) return;
   const when = s.dataset.autoWhen && JSON.parse(s.dataset.autoWhen);
   autoTimer = setTimeout(() => { if (current === s) navigate(choose(s.dataset.auto, when)); }, +s.dataset.autoMs);
 }
@@ -647,20 +727,92 @@ function autoStep(s) {
 // she taps Saathi (a "voice" target). Leaving the screen stops it. One voice at a time (voice-prompt.md).
 let voiceTimer = null; const heard = {};
 function pickVoice() { const vs = speechSynthesis.getVoices(); return vs.find(v => v.lang === VOICE_LANG) || vs.find(v => v.lang.startsWith(VOICE_LANG.slice(0, 2))); }
+// The ring player: an svg with a track circle and a progress circle, then the avatar, then the talking badge and the
+// done badge (drawn invisible). Ready = empty ring; talking = ring fills with the line; done = full ring, replay, glow.
+let ringRaf = null;
+function ringParts(o) {
+  const cs = o.querySelectorAll(':scope > svg circle'); if (cs.length < 2) return null;
+  const kids = [...o.children];
+  return { arc: cs[1], C: 2 * Math.PI * parseFloat(cs[1].getAttribute('r')), talk: kids[kids.length - 2], done: kids[kids.length - 1] };
+}
+function ringSet(o, state, p) {
+  const r = ringParts(o); if (!r) return;
+  o.classList.add('ring'); o.classList.toggle('done', state === 'done');
+  const f = state === 'done' ? 1 : (p || 0);
+  r.arc.setAttribute('stroke-dasharray', `${r.C * f} ${r.C}`); r.arc.style.opacity = f ? 1 : 0;
+  r.talk.style.opacity = state === 'done' ? 0 : 1; r.done.style.opacity = state === 'done' ? 1 : 0;
+}
+function orbSet(o, state, p) {                       // Paper's player (data-player) or an older drawn ring
+  if (o.hasAttribute('data-player')) {
+    o.dataset.state = state;
+    const arc = o.querySelector('[data-arc]'); if (arc && p !== undefined) arc.setAttribute('stroke-dasharray', `${163.4 * Math.max(0.01, p)} 163.4`);
+    return;
+  }
+  ringSet(o, state === 'paused' ? 'talk' : state, p);
+}
+const orbsOf = s => [...s.querySelectorAll('[data-go="voice"], [data-saathi], [data-player]')];
 function sayLine(s) {
-  if (!window.speechSynthesis || !s || !s.dataset.voice) return;
+  if (!s || !s.dataset.voice) return;
+  const parts = s.dataset.voice.split('|'), text = parts.join(' '); let at = 0;
+  const marks = parts.slice(0, -1).map(p => (at += p.length + 1) / text.length);   // where each part ends, as a share of the line
+  sayText(s, text); talk.marks = marks;
+}
+// One line at a time. A tap on Saathi while she talks pauses her (the ring stops where she stopped); a tap while paused
+// goes on from the word she stopped at; a tap when she has finished says it again (Paper: "Her face is the play button").
+let talk = null;
+function sayText(s, text) {
+  if (talk) talk.state = 'stopped';
+  talk = { s, text, state: 'talk', at: 0 };
+  speakFrom(talk, 0);
+}
+function speakFrom(k, i) {
+  const orbs = orbsOf(k.s), rest = k.text.slice(i), len = k.text.length;
+  cancelAnimationFrame(ringRaf);
+  k.state = 'talk'; k.at = i; k.from = i; k.t0 = performance.now(); k.est = Math.max(1200, rest.length * 85); k.said = i / len;
+  const live = u => talk === k && k.state === 'talk' && (!u || k.u === u);
+  const progress = () => Math.min(0.97, Math.max(k.said, (i + rest.length * (performance.now() - k.t0) / k.est) / len));
+  k.progress = progress;
+  let last = 0;                                      // the ring moves ten times a second: smooth enough, and light on a phone
+  const tick = now => { if (!live()) return; if (!now || now - last > 100) { last = now || 0; orbs.forEach(o => orbSet(o, 'talk', progress())); } ringRaf = requestAnimationFrame(tick); };
+  orbs.forEach(o => { o.classList.add('speaking'); orbSet(o, 'talk', k.said); });
+  if (!window.speechSynthesis) { tick(); k.timer = setTimeout(() => live() && finishTalk(k), k.est); return; }
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(s.dataset.voice); u.lang = VOICE_LANG; u.rate = 0.95;
+  const u = new SpeechSynthesisUtterance(rest); u.lang = VOICE_LANG; u.rate = 0.95; k.u = u;
   const v = pickVoice(); if (v) u.voice = v;
-  const orbs = [...s.querySelectorAll('[data-go="voice"]')];
-  u.onstart = () => orbs.forEach(o => o.classList.add('speaking'));
-  u.onend = u.onerror = () => orbs.forEach(o => o.classList.remove('speaking'));
-  speechSynthesis.speak(u);
+  u.onboundary = e => { if (!live(u)) return; k.at = i + e.charIndex; k.said = Math.max(k.said, (i + e.charIndex + (e.charLength || 0)) / len); };
+  u.onend = () => { if (live(u)) finishTalk(k); };
+  u.onerror = () => { if (live(u)) k.timer = setTimeout(() => live(u) && finishTalk(k), Math.max(0, k.est - (performance.now() - k.t0))); };
+  speechSynthesis.speak(u); tick();
+}
+function finishTalk(k) {
+  k.state = 'done'; cancelAnimationFrame(ringRaf); clearTimeout(k.timer);
+  orbsOf(k.s).forEach(o => { o.classList.remove('speaking'); orbSet(o, 'done', 1); });
+  const cbs = voiceEnd.splice(0); if (current === k.s) cbs.forEach(f => f());
+  lineFinished(k.s);
+}
+function pauseTalk(k) {
+  const p = k.progress ? k.progress() : 0;
+  k.state = 'paused'; cancelAnimationFrame(ringRaf); clearTimeout(k.timer);
+  if (k.at <= k.from) k.at = Math.floor(p * k.text.length);        // no word reports from this phone: where the clock says
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  orbsOf(k.s).forEach(o => { o.classList.remove('speaking'); orbSet(o, 'paused', p); });
+}
+function resumeTalk(k) {
+  const t = k.text, a = Math.max(t.lastIndexOf(' ', k.at), t.lastIndexOf('।', k.at), t.lastIndexOf(',', k.at)) + 1;   // from the start of that word
+  speakFrom(k, Math.min(a, t.length - 1));
+}
+function voiceTap(s) {                                 // a tap on Saathi
+  if (talk && talk.s === s && talk.state === 'talk' && s.querySelector('[data-player]')) return pauseTalk(talk);
+  if (talk && talk.s === s && talk.state === 'paused') return resumeTalk(talk);
+  sayLine(s); if (s.dataset.guide) guideCoach(s, true);
 }
 function voiceOnEnter(s) {
   clearTimeout(voiceTimer); if (window.speechSynthesis) speechSynthesis.cancel();
+  if (talk) { talk.state = 'stopped'; clearTimeout(talk.timer); talk = null; }
   document.querySelectorAll('.speaking').forEach(o => o.classList.remove('speaking'));
-  if (!s.dataset.voice || heard[s.dataset.id]) return;
+  cancelAnimationFrame(ringRaf);
+  orbsOf(s).forEach(o => { o.classList.remove('done'); orbSet(o, 'ready', 0); });
+  if (!s.dataset.voice || (heard[s.dataset.id] && !VOICE_REPEAT)) { const cbs = voiceEnd.splice(0); setTimeout(() => { if (current === s) { cbs.forEach(f => f()); lineFinished(s); } }, 500); return; }
   voiceTimer = setTimeout(() => { if (current === s) { heard[s.dataset.id] = true; sayLine(s); } },
     s.dataset.intro ? INTRO.settle + INTRO.row + INTRO.count + 300 : 500);   // after an intro has landed
 }
@@ -797,7 +949,317 @@ function poppers(s) {
   requestAnimationFrame(frame);
 }
 
-function enter(s) { live(s); startTimers(s); resetCode(s); fillField(s); autoStep(s); inputs(s); toasts(s); intro(s); voiceOnEnter(s); }
+// Her camera (flow.json "camera"): live where she frames herself, the frame she took where the photo is being checked.
+// Without a camera (or permission) the drawn picture shows, as in Paper.
+let camStream = null, camWant = false, camShot = null;
+async function camOn() {
+  if (camStream || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  try { camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 1280 } }, audio: false }); }
+  catch (e) { camStream = null; return; }
+  if (!camWant) return camOff();
+  document.querySelectorAll('video.cam').forEach(v => { v.srcObject = camStream; v.play().catch(() => {}); });
+}
+function camOff() { if (camStream) camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+function camera(s) {
+  s.querySelectorAll('[data-camera]').forEach(el => {
+    let m = el.querySelector(':scope > .cam');
+    if (!m) {
+      m = document.createElement(el.dataset.camera === 'live' ? 'video' : 'div'); m.className = 'cam';
+      if (m.tagName === 'VIDEO') { m.muted = true; m.playsInline = true; m.autoplay = true; m.setAttribute('playsinline', ''); }
+      el.prepend(m);
+    }
+    if (m.tagName === 'VIDEO') { if (camStream && m.srcObject !== camStream) { m.srcObject = camStream; m.play().catch(() => {}); } }
+    else if (camShot) m.style.backgroundImage = `url(${camShot})`;
+  });
+  camWant = !!s.querySelector('[data-camera="live"]');
+  camWant ? camOn() : camOff();
+}
+function snap() {                                    // the shutter: keep the frame she sees (mirrored, as the preview shows it)
+  const v = current && current.querySelector('video.cam');
+  if (!v || !v.videoWidth) return;
+  const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+  const g = c.getContext('2d'); g.translate(c.width, 0); g.scale(-1, 1); g.drawImage(v, 0, 0);
+  camShot = c.toDataURL('image/jpeg', 0.85);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) camOff(); else if (current) camera(current); });
+// A green dash on the camera's rim is a check in flight: it travels round the frame while the screen shows (a loop,
+// so motion.md's loop exemption; reduced motion keeps the drawing)
+function rims(s) {
+  if (reduce) return;
+  setTimeout(() => s.querySelectorAll('[data-camera] rect[stroke-dasharray], [data-camera] path[stroke-dasharray]').forEach(r => {
+    if (!/green|success/.test(r.getAttribute('stroke') || '')) return;
+    const L = r.getTotalLength ? r.getTotalLength() : 0; if (!L) return;
+    const drawn = parseFloat(r.getAttribute('stroke-dasharray')) || L * 0.3, seg = Math.min(Math.max(drawn, L * 0.2), L * 0.35);
+    r.setAttribute('stroke-dasharray', `${seg} ${L - seg}`);
+    r.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -L }], { duration: 1600, iterations: Infinity, easing: 'linear' });
+  }), 0);
+}
+// The guidance ladder (P2 · Never stuck, DECISIONS.md 2026-11-25), from flow.json "guide" {screen: {now, after, tour,
+// stuck}}: a tour lights each part in turn while Saathi talks; then the coach mark — the screen dims, the action
+// (data-guide="a", a second choice "b") shows through a ringed hole and bounces, and a finger appears at the centre of
+// the screen, glides to it and taps. A tap anywhere else, or `after` ms with no tap, and Saathi talks again (her ring
+// ripples) and the finger glides in again. A tap on Saathi does the same. The action itself works through the dim.
+const FINGER = `<svg viewBox="0 0 256 256" width="96" height="96"><path d="M196,88a27.86,27.86,0,0,0-13.35,3.39A28,28,0,0,0,144,74.7V44a28,28,0,0,0-56,0v80l-3.82-6.13A28,28,0,0,0,35.73,146l4.67,8.23C74.81,214.89,89.05,240,136,240a88.1,88.1,0,0,0,88-88V116A28,28,0,0,0,196,88Z" fill="#FFFFFF" stroke="#111827" stroke-opacity="0.45" stroke-width="9" stroke-linejoin="round"/></svg>`;
+let guideTimers = [], voiceEnd = [];
+function gLater(f, ms) { guideTimers.push(setTimeout(f, ms)); }
+function guideClear() {
+  guideTimers.forEach(clearTimeout); guideTimers = []; voiceEnd = [];
+  document.querySelectorAll('.g-layer').forEach(n => n.remove());
+  document.querySelectorAll('[data-guide]').forEach(n => n.getAnimations().forEach(a => a.cancel()));
+}
+function boxIn(el, s) {                              // an element's box in its screen's own px (zoom-proof)
+  let x = 0, y = 0, n = el;
+  while (n && n !== s) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+function guideLayer(s) {
+  let L = s.querySelector(':scope > .g-layer'); if (L) return L;
+  L = document.createElement('div'); L.className = 'g-layer';
+  { const c = s.dataset.guide && JSON.parse(s.dataset.guide); if (c && c.bare) L.dataset.bare = '1'; }
+  L.style.width = s.scrollWidth + 'px'; L.style.height = s.scrollHeight + 'px';
+  L.addEventListener('click', e => {                 // the action works through the dim; Saathi still answers; else: stuck
+    e.stopPropagation();
+    const under = document.elementsFromPoint(e.clientX, e.clientY).filter(n => !L.contains(n));
+    const voice = under.find(n => n.closest && n.closest('[data-go="voice"]'));
+    if (voice) { voiceTap(s); return; }
+    const lit = '[data-guide="a"], [data-guide="b"]';   // the lit actions (the screen itself carries data-guide: its config)
+    const hit = under.find(n => n.closest && n.closest(lit));
+    if (hit) { const t = hit.closest(lit); const go = t.closest('[data-go]') || t; guideClear(); go.click(); return; }
+    const other = under.find(n => n.closest && n.closest('[data-go]'));   // any other real control still does what it does in the app
+    if (other) { guideClear(); other.closest('[data-go]').click(); return; }
+    guideStuck(s);
+  });
+  s.appendChild(L); return L;
+}
+function dim(L) {                                    // one dim for the screen, with a cut-out for every lit part
+  if (L.dataset.bare) { L.querySelector('.g-dim')?.remove(); return; }   // "bare": the frame draws its own dim; the finger still comes (the lead, 2026-12-01)
+  const W = parseFloat(L.style.width), H = parseFloat(L.style.height), cuts = [...L.querySelectorAll('.g-hole')];
+  const id = 'gm' + Math.random().toString(36).slice(2, 7);
+  const holes = cuts.map(h => `<rect x="${parseFloat(h.style.left)}" y="${parseFloat(h.style.top)}" width="${parseFloat(h.style.width)}" height="${parseFloat(h.style.height)}" rx="${parseFloat(h.dataset.r) + 4}" fill="black"/>`).join('');   // the cut-out is the ring: the press stays in place
+  let d = L.querySelector('.g-dim'); if (!d) { d = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); d.classList.add('g-dim'); L.prepend(d); }
+  d.setAttribute('width', W); d.setAttribute('height', H);
+  d.innerHTML = `<defs><mask id="${id}"><rect width="${W}" height="${H}" fill="white"/>${holes}</mask></defs><rect width="${W}" height="${H}" fill="rgba(17,24,39,0.68)" mask="url(#${id})"/>`;
+}
+function hole(L, s, el, cls) {
+  return holeAt(L, boxIn(el, s), parseFloat(getComputedStyle(el).borderRadius) || 12, cls);
+}
+function holeAt(L, b, r, cls) {
+  const h = document.createElement('div'); h.className = 'g-hole' + (cls ? ' ' + cls : '');
+  h.dataset.r = r;
+  Object.assign(h.style, { left: b.x - 4 + 'px', top: b.y - 4 + 'px', width: b.w + 8 + 'px', height: b.h + 8 + 'px', borderRadius: r + 4 + 'px' });
+  L.appendChild(h); dim(L); return { h, b };
+}
+function guideTour(s, steps, done) {                 // light each part in turn, no finger
+  const L = guideLayer(s); let i = 0, part = 0;
+  const next = () => {
+    L.querySelectorAll('.g-hole').forEach(n => n.remove());
+    if (i >= steps.length) { done(); return; }
+    const [key, ms] = steps[i++];
+    s.querySelectorAll(`[data-guide-tour="${key}"]`).forEach(el => hole(L, s, el, 'still'));
+    if (ms !== 'voice') return gLater(next, ms);
+    // "voice": lit while Saathi says this part of her line (parts split by | in flow.json "voice"); on when she gets past it
+    const mark = part++, t0 = performance.now();
+    const wait = () => {
+      const k = talk && talk.s === s ? talk : null;
+      if (!k) return performance.now() - t0 > 4000 ? next() : gLater(wait, 100);
+      if (k.state === 'done' || (k.marks && mark < k.marks.length && k.progress && k.state === 'talk' && k.progress() >= k.marks[mark])) return next();
+      gLater(wait, 100);
+    };
+    gLater(wait, 100);
+  };
+  next();
+}
+function guideCoach(s, again) {
+  const cfg = s.dataset.guide && JSON.parse(s.dataset.guide); if (!cfg) return;
+  if (s.querySelector('[data-after-voice].waiting [data-guide], [data-after-voice].waiting[data-guide]')) return;   // its target has not come up yet
+  const targets = [...s.querySelectorAll('[data-guide]')].sort((p, q) => p.dataset.guide.localeCompare(q.dataset.guide)); if (!targets.length) return;   // flow.json order: the finger goes to the first target first ("a"), not the first in the drawing
+  guideTimers.forEach(clearTimeout); guideTimers = [];
+  const L = guideLayer(s); L.querySelectorAll('.g-hole, .g-finger').forEach(n => n.remove());
+  targets.forEach(t => t.getAnimations().forEach(a => a.cancel()));
+  if (targets.length > 1 && cfg.group) {             // answers to a question: one light around them all, the group gives a little together, no finger
+    const bs = targets.map(t => boxIn(t, s)), x = Math.min(...bs.map(b => b.x)) - 12, y = Math.min(...bs.map(b => b.y)) - 12;
+    const box = { x, y, w: Math.max(...bs.map(b => b.x + b.w)) + 12 - x, h: Math.max(...bs.map(b => b.y + b.h)) + 12 - y };
+    holeAt(L, box, Math.min(box.h / 2, 40));
+    // the finger comes from the centre and moves between the answers, pressing each in turn for the same time (the lead, 2026-11-25)
+    const f = document.createElement('div'); f.className = 'g-finger'; f.innerHTML = FINGER; L.appendChild(f);
+    f.style.left = '0px'; f.style.top = '0px';
+    const tips = bs.map(b => [b.x + b.w * 0.6 - 43, b.y + b.h * 0.55 - 4]);
+    const at = (x, y, o) => ({ transform: `translate(${x}px, ${y}px)`, offset: o });
+    const view = s.clientHeight || 760, cx = (s.clientWidth || 393) / 2 - 43, cy = s.scrollTop + view / 2 - 4;
+    const [[x0, y0], [x1, y1]] = tips;
+    const glide = f.animate([{ transform: `translate(${cx}px, ${cy}px)` }, { transform: `translate(${x0}px, ${y0 - 18}px)` }], { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
+    glide.onfinish = () => {
+      f.animate([at(x0, y0 - 18, 0), at(x0, y0, 0.1), at(x0, y0 - 18, 0.22), at(x1, y1 - 18, 0.5), at(x1, y1, 0.6), at(x1, y1 - 18, 0.72), at(x0, y0 - 18, 1)],
+        { duration: 2400, iterations: Infinity, easing: 'ease-in-out' });
+      const dip = o => [{ scale: '1', offset: 0 }, { scale: '1', offset: Math.max(0, o - 0.05) }, { scale: '0.93', offset: o }, { scale: '1', offset: o + 0.1 }, { scale: '1', offset: 1 }];
+      targets[0].animate(dip(0.1), { duration: 2400, iterations: Infinity, easing: 'ease-out' });
+      targets[1].animate(dip(0.6), { duration: 2400, iterations: Infinity, easing: 'ease-out' });
+    };
+    if (!cfg.nudge) gLater(() => guideStuck(s), cfg.after ?? 10000);   // a nudge screen times itself (guideNudge)
+    return;
+  }
+  const spots = targets.map(t => hole(L, s, t));
+  if (spots.length > 1) {                            // a choice: every answer presses at once, in step, and no finger — a finger, or one first, reads as "tap this one"
+    targets.forEach((t, i) => [t, spots[i].h].forEach(el => el.animate([{ scale: '1', offset: 0 }, { scale: '1', offset: 0.4 }, { scale: '0.93', offset: 0.55 }, { scale: '1', offset: 0.75 }, { scale: '1', offset: 1 }],
+      { duration: 1200, iterations: Infinity, easing: 'ease-out' })));
+    if (!cfg.nudge) gLater(() => guideStuck(s), cfg.after ?? 10000);   // a nudge screen times itself (guideNudge)
+    return;
+  }
+  const f = document.createElement('div'); f.className = 'g-finger'; f.innerHTML = FINGER; L.appendChild(f);
+  const tip = ({ b }) => [b.x + b.w * 0.6 - 43, b.y + b.h * 0.55 - 4];
+  const view = s.clientHeight || 760, cx = (s.clientWidth || 393) / 2 - 43, cy = s.scrollTop + view / 2 - 4;
+  const [x0, y0] = tip(spots[0]);
+  f.style.left = '0px'; f.style.top = '0px';
+  const at = (x, y, o) => o === undefined ? { transform: `translate(${x}px, ${y}px)` } : { transform: `translate(${x}px, ${y}px)`, offset: o };
+  // a press, not a hop: the action stays where it is and gives a little as the finger lands on it (and its ring with it)
+  const press = (els, keys, dur) => els.forEach(el => el.animate(keys, { duration: dur, iterations: Infinity, easing: 'ease-out' }));
+  const dip = o => [{ scale: '1', offset: Math.max(0, o - 0.06) }, { scale: '0.93', offset: o }, { scale: '1', offset: Math.min(1, o + 0.12) }];
+  const glide = f.animate([at(cx, cy), at(x0, y0 - 18)], { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
+  glide.onfinish = () => {
+    if (spots.length === 1) {                        // lift, come down, press — once every 900 ms
+      f.animate([at(x0, y0 - 18, 0), at(x0, y0, 0.45), at(x0, y0, 0.6), at(x0, y0 - 18, 1)], { duration: 900, iterations: Infinity, easing: 'ease-in-out' });
+      press([targets[0], spots[0].h], [{ scale: '1', offset: 0 }, ...dip(0.5), { scale: '1', offset: 1 }], 900);
+    }
+  };
+  if (!cfg.nudge) gLater(() => guideStuck(s), cfg.after ?? 10000);   // a nudge screen times itself (guideNudge)
+}
+// A tap anywhere that is not an action (or `after` ms with no tap) brings the finger to the right next action at once
+// (the lead, 2026-11-26). Saathi says the stuck line too — unless she is mid-line, which is never cut.
+function guideStuck(s) {                             // Saathi talks again (her ring ripples) and the finger comes back
+  const cfg = s.dataset.guide && JSON.parse(s.dataset.guide) || {};
+  const busy = talk && talk.s === s && talk.state === 'talk';
+  guideClear();
+  if (cfg.nudge) { guideNudge(s, 1, busy); return; }   // a nudge screen: a nudge now, with Saathi, then quiet again
+  if (!busy) { if (cfg.stuck) sayText(s, cfg.stuck); else sayLine(s); }
+  guideCoach(s, true);
+}
+// flow.json "guide" → "nudge": {"show": ms, "quiet": ms, "say": n} — the answers are not lit all the time. The light and the
+// finger come for `show` ms, then the screen is clean for `quiet` ms, and again; every `say`-th nudge Saathi asks again.
+// For a question, where a constant light reads as pressure (the lead, 2026-11-25).
+function guideQuiet(s) {
+  s.querySelectorAll('[data-guide]').forEach(t => t.getAnimations().forEach(a => a.cancel()));
+  const L = s.querySelector(':scope > .g-layer'); if (L) L.remove();
+}
+function guideNudge(s, n, hush) {
+  const cfg = s.dataset.guide && JSON.parse(s.dataset.guide); if (!cfg || current !== s) return;
+  const N = cfg.nudge;
+  if (!hush && N.say && n % N.say === N.say - 1 && cfg.stuck) sayText(s, cfg.stuck);
+  guideCoach(s, true);
+  const off = () => { if (current !== s) return;
+    if (talk && talk.s === s && talk.state === 'talk') return gLater(off, 300);   // a nudge with Saathi stays lit until she has asked
+    guideQuiet(s); gLater(() => guideNudge(s, n + 1), N.quiet); };
+  gLater(off, N.show);
+}
+function guideEnter(s) {
+  guideClear();
+  const cfg = s.dataset.guide && JSON.parse(s.dataset.guide); if (!cfg) return;
+  if (cfg.on === 'tap') return;                      // "on": "tap" — the finger comes only after a stray tap (a screen that moves on by itself)
+  const coach = () => { if (current !== s) return;
+    if (cfg.nudge) { guideQuiet(s); gLater(() => guideNudge(s, 0), cfg.wait ?? 10000); return; }   // after the tour: a clean screen, then the first nudge
+    if (cfg.now) guideCoach(s); else gLater(() => guideCoach(s), cfg.wait ?? 10000); };
+  const afterTour = () => cfg.tour ? guideTour(s, cfg.tour, coach) : coach();
+  if (cfg.now && !cfg.tour) { gLater(() => guideCoach(s), 600); return; }
+  if (s.dataset.voice && cfg.tour) gLater(afterTour, 700);      // the tour runs while Saathi says the line
+  else if (s.dataset.voice) voiceEnd.push(afterTour);
+  else afterTour();
+}
+function autoVoice(s) {                              // flow.json "auto" [target, "voice+1500"]: on when Saathi has finished, after a pause
+  if (!s.dataset.autoVoice) return;
+  const go = () => gLater(() => { if (current === s) navigate(choose(s.dataset.auto, s.dataset.autoWhen && JSON.parse(s.dataset.autoWhen))); }, +s.dataset.autoVoice);
+  if (s.dataset.voice) voiceEnd.push(go); else go();
+}
+// The screens she can reach next are decoded ahead, so a tap moves at once instead of waiting for a picture
+const decoded = new Set();
+function ahead(s) {
+  const ids = [...s.querySelectorAll('[data-go]')].map(n => n.dataset.go).concat(s.dataset.auto || []);
+  ids.forEach(t => (t.match(/[\d.]+[a-zL]?/g) || []).forEach(id => {
+    if (!screens[id] || decoded.has(id)) return; decoded.add(id);
+    screens[id].querySelectorAll('img').forEach(i => i.decode && i.decode().catch(() => {}));
+    screens[id].querySelectorAll('video[data-video]').forEach(v => { v.preload = 'auto'; v.load(); });   // the video starts loading a step before
+  }));
+}
+// A screen with a video (flow.json "auto": [next, "video"]): it plays from the start when the screen shows, the frame's
+// scrubber and time chip follow it, a tap on it pauses or plays, and when it ends the screen moves on. Leaving stops it.
+const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+function videoOn(s) {
+  document.querySelectorAll('video[data-video]').forEach(v => { if (!s.contains(v)) v.pause(); });
+  const v = s.querySelector('video[data-video]'); if (!v) return;
+  const bar = s.querySelector('[data-video-bar]'), fill = s.querySelector('[data-video-fill]'), knob = s.querySelector('[data-video-knob]'), time = s.querySelector('[data-video-time]');
+  const paint = () => {
+    if (!bar) return;
+    const d = v.duration || 0, p = d ? Math.min(1, v.currentTime / d) : 0, x = bar.offsetLeft + bar.offsetWidth * p;
+    fill.style.width = bar.offsetWidth * p + 'px'; knob.style.left = x - knob.offsetWidth / 2 + 'px';
+    time.style.left = Math.max(8, Math.min(W - 8 - time.offsetWidth, x - time.offsetWidth / 2)) + 'px';
+    time.textContent = mmss(v.currentTime) + '/' + mmss(d);
+  };
+  v.ontimeupdate = paint; v.onloadedmetadata = paint; v.ondurationchange = paint;
+  v.onended = () => { if (current === s && s.dataset.auto) navigate(choose(s.dataset.auto, s.dataset.autoWhen && JSON.parse(s.dataset.autoWhen))); };
+  v.preload = 'auto';
+  try { v.currentTime = 0; } catch (e) {}
+  const go = v.play(); if (go) go.catch(() => {});   // if the phone refuses, her first tap on the video plays it
+  paint();
+}
+// flow.json "fill": the button starts pale and fills with its own colour, left to right, over `ms`; when it is full (and Saathi
+// has finished her line) it taps itself. A tap any time goes at once. Used after a wrong answer: the video plays again by
+// itself (the lead, 2026-11-25).
+let fillAnim = null;
+function fillOn(s) {
+  if (fillAnim) { fillAnim.cancel(); fillAnim = null; }
+  document.querySelectorAll('.fill-veil').forEach(n => n.parentElement.remove());
+  if (!s.dataset.fill) return;
+  const cfg = JSON.parse(s.dataset.fill), btn = s.querySelector('#' + cfg.target); if (!btn) return;
+  const wrap = document.createElement('div');
+  Object.assign(wrap.style, { position: 'absolute', inset: '0', borderRadius: getComputedStyle(btn).borderRadius, overflow: 'hidden', pointerEvents: 'none' });
+  const veil = document.createElement('div'); veil.className = 'fill-veil';
+  Object.assign(veil.style, { position: 'absolute', top: '0', right: '0', bottom: '0', width: '100%', background: 'rgba(255, 255, 255, 0.45)' });
+  wrap.appendChild(veil); btn.appendChild(wrap);
+  const go = () => { if (current !== s) return;
+    if (talk && talk.s === s && talk.state === 'talk') return setTimeout(go, 300);   // let Saathi finish her line first
+    btn.click(); };
+  setTimeout(() => {                                 // after show() has cleared the screen's old animations
+    if (current !== s || !veil.isConnected) return;
+    fillAnim = veil.animate([{ width: '100%' }, { width: '0%' }], { duration: cfg.ms || 6000, easing: 'linear', fill: 'forwards' });
+    fillAnim.onfinish = go;
+  }, 50);
+}
+// A part marked data-after-voice (the "next" band on a screen where Saathi only explains) waits until she has finished
+// her line once on this screen, then rises in (300 ms, motion.md enter). It stays up after that, through replays and
+// when she comes back to the screen. While it waits, the finger does not point at anything inside it.
+const voiced = new Set();
+// What waits for "she has finished a line here" (the band, tap-anywhere) has its own list: the coach's guideClear() empties
+// voiceEnd on a stray tap, and that must not cancel the band.
+const lineDone = new Map();
+function onLineDone(s, f) { if (!lineDone.has(s)) lineDone.set(s, []); lineDone.get(s).push(f); }
+function lineFinished(s) { const fs = lineDone.get(s); if (!fs || current !== s) return; lineDone.delete(s); fs.forEach(f => f()); }
+// ?next=tap — the other way to move on, to compare (the lead, 2026-12-04): no band at all. Saathi's line ends with
+// "tap anywhere to go on", and once she has said it a tap anywhere but on Saathi goes where the band's button goes.
+// Until then a tap does nothing new, so a stray tap cannot skip the explanation.
+const NEXT_TAP = new URLSearchParams(location.search).get('next') === 'tap';
+const TAP_LINE = 'आगे बढ़ने के लिए, स्क्रीन पर कहीं भी टैप कीजिए।';
+function tapAnywhere(s, parts) {
+  parts.forEach(e => { e.classList.add('waiting'); e.style.display = 'none'; });
+  if (!s.dataset.tapLine) { s.dataset.tapLine = '1'; if (s.dataset.voice) s.dataset.voice += ' ' + TAP_LINE; }
+  delete s.dataset.armed;
+  const arm = () => { voiced.add(s); s.dataset.armed = '1'; };
+  lineDone.delete(s);
+  if (voiced.has(s) || !s.dataset.voice) arm(); else onLineDone(s, arm);
+  if (s.dataset.tapWired) return; s.dataset.tapWired = '1';
+  s.addEventListener('click', e => {
+    if (current !== s || !s.dataset.armed || e.target.closest('[data-player]')) return;
+    const go = s.querySelector('#cta'); if (!go || e.target.closest('#cta')) return;
+    e.stopPropagation(); e.preventDefault(); go.click();
+  }, true);
+}
+function afterVoice(s) {
+  const parts = [...s.querySelectorAll('[data-after-voice]')]; if (!parts.length) return;
+  if (NEXT_TAP) return tapAnywhere(s, parts);
+  const up = e => { e.classList.remove('waiting'); e.style.opacity = '1'; e.style.transform = 'none'; e.style.pointerEvents = ''; };
+  if (voiced.has(s) || !s.dataset.voice) { parts.forEach(e => { e.style.transition = 'none'; up(e); }); return; }
+  lineDone.delete(s);
+  parts.forEach(e => { e.classList.add('waiting'); e.style.transition = 'none'; e.style.opacity = '0'; e.style.transform = 'translateY(24px)'; e.style.pointerEvents = 'none'; });
+  onLineDone(s, () => { voiced.add(s); parts.forEach(e => { e.style.transition = reduce ? 'opacity 200ms ease-out' : 'opacity 200ms ease-out, transform 300ms cubic-bezier(0.2, 0, 0, 1)'; up(e); }); });
+}
+function enter(s) { fillOn(s); videoOn(s); ahead(s); camera(s); rims(s); live(s); startTimers(s); resetCode(s); fillField(s); autoStep(s); inputs(s); toasts(s); intro(s); guideEnter(s); afterVoice(s); autoVoice(s); voiceOnEnter(s); }
 
 // Taps
 let pressTimer = null, pressed = false, startY = 0;
@@ -808,6 +1270,7 @@ app.addEventListener('click', e => {
   if (box && !e.target.closest('[data-go]')) { const i = box.querySelector('input.typed'); if (i && e.target !== i) i.focus(); return; }
   const key = e.target.closest('[data-key]');
   if (key && !key.dataset.go) return typeKey(key.dataset.key);
+  if (e.target.closest('[data-go]') && current && current.querySelector('video.cam')) snap();
   const el = e.target.closest('[data-acc], [data-swap], [data-step], [data-chip], [data-pick]');
   if (el && !e.target.closest('[data-go]')) {
     if (el.hasAttribute('data-acc')) return toggleCard(el);
@@ -817,12 +1280,16 @@ app.addEventListener('click', e => {
     if (el.hasAttribute('data-pick')) return pickCard(el);
   }
   const t = e.target.closest('[data-go]');
+  const vid = !t && current && current.querySelector('video[data-video]');
+  if (vid) { if (vid.paused) vid.play().catch(() => {}); else vid.pause(); return; }
   if (!t) {
+    if (current.querySelector('[data-guide]') && !current.querySelector(':scope > .g-layer')) { guideStuck(current); return; }   // a stray tap: the finger to the next action at once
     if (HINTS) { current.classList.remove('hint'); void current.offsetWidth; current.classList.add('hint'); }
     return;
   }
   if (t.dataset.go === 'speak') return speak(t);
-  if (t.dataset.go === 'voice') return sayLine(current);
+  if (t.dataset.go === 'voice') return voiceTap(current);
+  guideClear();
   navigate(choose(t.dataset.go, t.dataset.when && JSON.parse(t.dataset.when)));
 });
 
@@ -833,12 +1300,44 @@ if (SIBLINGS.length) {
   tab.addEventListener('click', e => { e.stopPropagation(); bar.classList.toggle('open'); });
   tab.addEventListener('pointerdown', e => e.stopPropagation());
   const row = document.createElement('div'); row.className = 'flows';
-  SIBLINGS.forEach(f => [bar, row].forEach(p => { const a = document.createElement('a'); a.textContent = f.label; a.href = f.href;
-    if (f.on) { a.className = 'on'; a.onclick = e => e.preventDefault(); }
-    else a.onclick = e => { e.preventDefault(); const u = new URL(f.href, location.href); u.searchParams.set('v', Date.now()); location.href = u.href; };
+  SIBLINGS.forEach(f => [bar, row].forEach(p => { const a = document.createElement('a'); a.textContent = f.label; a.href = f.href; a._f = f;
+    if (f.on) a.className = 'on';
+    a.onclick = e => { e.preventDefault(); if (a.classList.contains('on')) return;     // the lit pill is where she is; the others start their part afresh
+      const u = new URL(f.href, location.href); u.searchParams.set('v', Date.now()); location.href = u.href; };
     a.addEventListener('pointerdown', e => e.stopPropagation()); p.appendChild(a); }));
+  // an entry with its own screens (flow.json "entries": [{label, screen, screens}]) is lit while she is on them; else this flow's own pill
+  if (SIBLINGS.some(f => f.screens && f.screens.length)) {
+    const lit = () => { const id = (current && current.dataset.id) || location.hash.slice(1), part = SIBLINGS.find(f => f.screens && f.screens.includes(id));
+      document.querySelectorAll('#flows a, #menu .flows a').forEach(a => a.classList.toggle('on', part ? a._f === part : !!a._f.self)); };
+    window.addEventListener('hashchange', lit); setInterval(lit, 500); setTimeout(lit, 0);
+  }
+  if (SWITCH_OPEN) bar.classList.add('open', 'big');
   document.body.appendChild(bar);
   document.querySelector('#menu .panel').appendChild(row);
+}
+if (CASES.items && CASES.items.length) {
+  const bar = document.createElement('div'); bar.id = 'cases';
+  const tab = document.createElement('span'); tab.className = 'tab'; tab.textContent = '◂';
+  const list = document.createElement('div'); list.className = 'list';
+  bar.append(tab, list);
+  const pick = (i, restart = true) => {
+    const it = CASES.items[i];
+    caseQueue = (it.steps || []).slice();
+    list.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+    try { sessionStorage.setItem('case', i); } catch (e) {}
+    if (restart) { bar.classList.remove('open'); tab.textContent = '◂'; navigate(it.restart || CASES.restart); }
+  };
+  CASES.items.forEach((it, i) => {
+    const b = document.createElement('button'); b.textContent = it.label;
+    b.onclick = e => { e.stopPropagation(); pick(i); };
+    list.appendChild(b);
+  });
+  tab.addEventListener('click', e => { e.stopPropagation(); tab.textContent = bar.classList.toggle('open') ? '▸' : '◂'; });
+  bar.addEventListener('pointerdown', e => e.stopPropagation());
+  document.body.appendChild(bar);
+  let saved = 0; try { saved = +(sessionStorage.getItem('case') || 0); } catch (e) {}
+  pick(CASES.items[saved] ? saved : 0, false);
+  window.__pickCase = pick;
 }
 // Long-press anywhere: the list of every screen, for jumping to a variant
 const menu = document.getElementById('menu'), panel = menu.querySelector('.panel');
@@ -886,7 +1385,25 @@ const first = location.hash.slice(1), start = screens[first] ? first : (screens[
 stack = (TRAILS[start] || [start]).slice();          // opened straight on a screen: back goes the way she came
 history.replaceState({ d: 0 }, '', '#' + stack[0]);
 for (let j = 1; j < stack.length; j++) history.pushState({ d: j }, '', '#' + stack[j]);
-show(start);
+// flow.json "gate": the phone speaks only after a tap on the page, so a voiced walkthrough opens on one button. The tap
+// unlocks the voice (a silent line said inside the tap) and the flow starts.
+if (GATE && window.speechSynthesis) {
+  const g = document.createElement('div'); g.id = 'gate';
+  const face = document.querySelector('[data-player]');
+  if (face) { const c = face.cloneNode(true); c.removeAttribute('id'); c.dataset.state = 'done'; g.appendChild(c); }
+  const b = document.createElement('button'); b.textContent = GATE; g.appendChild(b);
+  g.addEventListener('pointerdown', e => e.stopPropagation());
+  g.addEventListener('click', e => {
+    e.stopPropagation();
+    const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = VOICE_LANG; speechSynthesis.speak(u);
+    g.remove(); show(start);
+    const bar = document.getElementById('flows');     // once started, the switcher folds to a small tab at the edge (it sat over the app's header)
+    if (bar) bar.classList.remove('open', 'big');
+  });
+  speechSynthesis.getVoices();
+  screens[start].hidden = false; statusColour(screens[start]); ahead(screens[start]);    // the first screen waits behind, still; the next ones load meanwhile
+  document.body.appendChild(g);
+} else show(start);
 </script>
 </body>
 </html>
