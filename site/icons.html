@@ -127,9 +127,9 @@ hr{display:none}
 </tr>
 <tr>
 <td><code>x</code></td>
-<td>Close / dismiss; <strong>remove this value</strong> — takes one picked value back out of a selection (the same <em>take it away</em> gesture, applied to a pick instead of a layer). Never <em>delete</em> her data, <em>decline</em> a job or <em>wrong</em> (that is <code>x-circle</code>)</td>
+<td>Close / dismiss; <strong>remove this value</strong> — takes one picked value back out of a selection (the same <em>take it away</em> gesture, applied to a pick instead of a layer). Also <strong>deny this job</strong> on a job offer: a plain white ✕ (no disc, no fill) on the dark scrim just above the New Job sheet's top-right corner, 44 dp target — quiet but where a <em>no</em> is looked for (Paper <em>New Job · earnings sheet</em>, 2026-11-27 — <strong>proposed</strong>; replaces the round neutral button beside <em>Accept Job</em> tried 2026-11-25). Tapping it never denies at once; it opens the <em>You will lose ₹…</em> warning, and <em>Deny Job</em> there is the real step. Never <em>delete</em> her data or <em>wrong</em> (that is <code>x-circle</code>)</td>
 <td>regular</td>
-<td>Sheets, banners; trailing ✕ on Chip <code>removable</code>, the picked-areas strip (<code>projects/hood-shift-change</code>, 2026-10-07)</td>
+<td>Sheets, banners; trailing ✕ on Chip <code>removable</code>, the picked-areas strip (<code>projects/hood-shift-change</code>, 2026-10-07); deny button beside Accept Job (2026-11-25)</td>
 </tr>
 <tr>
 <td><code>map-pin</code></td>
@@ -162,6 +162,18 @@ hr{display:none}
 <td>Job alert, shift; payout status line <code>sent</code> / <code>held</code>, Tag <em>On its way</em> (<code>patterns/payout.md</code> § 2, 2026-10-23)</td>
 </tr>
 <tr>
+<td><code>clock-counter-clockwise</code></td>
+<td><strong>Past money movements</strong> — opens her history (recent withdrawals)</td>
+<td>regular</td>
+<td>Early payout header, dial-first variant (<code>projects/payouts-revamp</code>, 2026-11-17)</td>
+</tr>
+<tr>
+<td><code>hand-pointing</code></td>
+<td><strong>Do this here</strong> — a hand that demonstrates a tap or a drag inside a Coachmark tour. It always moves; it is never a static "tap here" mark on a screen</td>
+<td>fill</td>
+<td>Coachmark demo, early payout guide (<code>projects/payouts-revamp</code>, 2026-11-18)</td>
+</tr>
+<tr>
 <td><code>currency-inr</code></td>
 <td>Earnings tab / amount</td>
 <td>regular / fill when selected</td>
@@ -169,9 +181,9 @@ hr{display:none}
 </tr>
 <tr>
 <td><code>spray-bottle</code></td>
-<td>Home tab — her tool; already learned in the shipped app</td>
+<td>Home tab — her tool; already learned in the shipped app. Also <strong>this job</strong> — the job icon in the <em>New Job</em> title, reused as the line for this job's pay on a deny warning (2026-11-26, <strong>proposed</strong>; a second meaning, for review)</td>
 <td>regular / fill when selected</td>
-<td>Bottom tab bar</td>
+<td>Bottom tab bar; Job States title; deny warning breakdown</td>
 </tr>
 <tr>
 <td><code>scissors</code></td>
@@ -229,9 +241,9 @@ hr{display:none}
 </tr>
 <tr>
 <td><code>speaker-slash</code></td>
-<td>Sound / autoplay off</td>
-<td>regular</td>
-<td>VoicePrompt bar toggle, Coachmark muted state</td>
+<td>Sound / autoplay off; also <em>no noise around you</em> — the quiet place she trains in</td>
+<td>regular · fill inside a pictogram</td>
+<td>VoicePrompt bar toggle, Coachmark muted state; TC-less training intro beat 1 (<code>projects/tc-less-revamp</code>, 2026-11-25)</td>
 </tr>
 <tr>
 <td><code>play</code></td>
@@ -577,15 +589,45 @@ hr{display:none}
 </tr>
 <tr>
 <td><code>receipt</code></td>
-<td>Payout history</td>
+<td>Payout history; the pay breakup of one job</td>
 <td>regular</td>
-<td>Earnings statement row</td>
+<td>Earnings statement row; See Breakup / Hide Breakup toggle on the New Job sheet (Paper, 2026-11-27, proposed)</td>
 </tr>
 <tr>
 <td><code>hand-coins</code></td>
 <td>Early payout</td>
 <td>regular</td>
 <td>Earnings statement row</td>
+</tr>
+<tr>
+<td><code>arrows-left-right</code></td>
+<td>Switch to the other payout: the badge on the small circle that swaps Early Payout between job earnings and referral</td>
+<td>bold, white on a pink-600 disc</td>
+<td>Early Payout hero switcher (<em>Payout switcher</em> section, 2026-12-02, <strong>proposed</strong>)</td>
+</tr>
+<tr>
+<td><code>moped</code></td>
+<td>Vehicle EMI — the instalment cut for her two-wheeler</td>
+<td>duotone</td>
+<td>Pay Summary deduction row</td>
+</tr>
+<tr>
+<td><code>glass-broken</code> <em>(Snabbit custom)</em></td>
+<td>Damage recovery: money cut for something she broke on a job. A wine glass broken into two pieces, the <em>fragile</em> sign</td>
+<td>duotone</td>
+<td>Pay Summary deduction row. Drawn on Phosphor's grid: <code>projects/payouts-revamp/assets/icons/glass-broken-duotone.svg</code></td>
+</tr>
+<tr>
+<td><code>bed</code></td>
+<td>Paying Guest deposit recovery — her PG stay</td>
+<td>duotone</td>
+<td>Pay Summary deduction row</td>
+</tr>
+<tr>
+<td><code>thief-face</code> <em>(Snabbit custom)</em></td>
+<td>Loss recovery: money cut for something taken from a customer. A face with a robber's eye mask</td>
+<td>duotone</td>
+<td>Pay Summary deduction row. Drawn on Phosphor's grid: <code>projects/payouts-revamp/assets/icons/thief-face-duotone.svg</code></td>
 </tr>
 <tr>
 <td><code>clock-clockwise</code></td>
@@ -741,7 +783,15 @@ hr{display:none}
 </table></div>
 <p>| <code>briefcase</code> | <strong>Earned</strong> — what her jobs paid, before anything was added or taken. The first of the three money buckets on every Statement (<code>patterns/earnings.md</code>). Never <em>work</em> as a tab or <em>job</em> (a job row carries the customer's Avatar) | regular | Statement bucket row, month · day · job |
 | <code>arrow-circle-up</code> | <strong>Added</strong> — what the company put in on top of her work: the guaranteed top-up, overtime, bonuses, tips. Never a Stat delta (that is <code>arrow-up</code>) and never <em>add one more</em> (that is <code>plus-circle</code>) | regular | Statement bucket row |
-| <code>arrow-circle-down</code> | <strong>Taken</strong> — what came out of her pay: products from her kit, the daily pass, red cards, EMIs, tax, cash she already collected. A fact, not a penalty — the row is <code>textPrimary</code>. Never a Stat delta (that is <code>arrow-down</code>) | regular | Statement bucket row |</p>
+| <code>arrow-circle-down</code> | <strong>Taken</strong> — what came out of her pay: products from her kit, the daily pass, red cards, EMIs, tax, cash she already collected. A fact, not a penalty — the row is <code>textPrimary</code>. Never a Stat delta (that is <code>arrow-down</code>) | regular | Statement bucket row |
+| <code>backpack</code> | <strong>Work pay</strong> on a job offer — what this job pays for her hours (<em>1 hr ₹100</em>). Never her kit bag (that is <code>bag</code>), a pouch (that is <code>tote</code>) or <em>Earned</em> on a Statement (that is <code>briefcase</code>) | regular (fill is the drawn alternative) | Earnings rows on the New Job sheet, Denial Screens long-distance tries (Figma <em>Expert App (Rupam)</em>, 2026-11-25 — <strong>proposed</strong>; not yet in the DS icon library, local components wait beside the section) |
+| <code>footprints</code> | <strong>How far she walks</strong> to a job on a job offer (<em>1.0 km</em>) and the <strong>Travel Pay</strong> it earns — a trial in place of <code>road-horizon</code>, which read as a road sign. Never steps counted, a walking route on a map (that is the drawn route) or <em>check in</em> | fill | Distance tile and Travel Pay row on the New Job sheet (Paper <em>New Job · earnings sheet</em>, 2026-11-27 — <strong>proposed, on trial</strong>) |
+| <code>barbell</code> | <strong>Work</strong> on a job offer — the hours of effort the job takes (<em>1 hr</em>) and the <strong>Work Pay</strong> for it — a trial in place of <code>backpack</code>. Never fitness, strength or a gym | fill | Work tile and Work Pay row on the New Job sheet (Paper <em>New Job · earnings sheet</em>, 2026-11-27 — <strong>proposed, on trial</strong>) |
+| <code>road-horizon</code> | <strong>Travel pay and the job's distance</strong> — what the trip to this job pays (<em>1.1 km ₹30</em>) and the distance tag on the earnings card (<em>1.6 km</em>). Never the job's place (that is <code>map-pin</code>) or directions (that is <code>arrow-square-out</code>) | regular | Earnings rows and the distance tag on the New Job sheet (Figma <em>Expert App (Rupam)</em>, 2026-11-25 — <strong>proposed</strong>) |
+| <code>timer</code> | <strong>Check in by a time</strong> for a bonus (<em>Check In by 7:45 PM ₹5</em>). Never a running countdown (that is the Timer's ring), a duration (that is <code>hourglass</code>) or <em>waiting until a time</em> (that is <code>clock</code>) | regular | Earnings rows on the New Job sheet (Figma <em>Expert App (Rupam)</em>, 2026-11-25 — <strong>proposed</strong>) |
+| <code>snowflake</code> | <strong>Winter bonus</strong> — extra pay for working in the cold season (<em>Winter Bonus (1 hour)</em>). Never <em>cold</em> as a warning or <em>frozen</em> | regular | Earnings rows on the New Job sheet, Season bonus section (Figma <em>Expert App (Rupam)</em>, 2026-11-25 — <strong>proposed</strong>) |
+| <code>cloud-rain</code> | <strong>Monsoon bonus</strong> — extra pay for working in the rains (<em>Monsoon Bonus (1 hour)</em>). Never a weather warning | regular | Earnings rows on the New Job sheet, Season bonus section (Figma <em>Expert App (Rupam)</em>, 2026-11-25 — <strong>proposed</strong>; not yet in the DS icon library) |
+| <code>wallet</code> | <strong>Earned today</strong> — the money she has already made today, on a deny warning (<em>₹650</em>). Never a payout or her bank (that is <code>bank</code>) | regular | Deny warning breakdown, Denial Screens (Figma <em>Expert App (Rupam)</em>, 2026-11-26 — <strong>proposed</strong>) |</p>
 <p>Not icons: smileys for Rating and the mascot are illustrations, not Phosphor glyphs — they live in the illustration library.</p>
   </main>
 </div>

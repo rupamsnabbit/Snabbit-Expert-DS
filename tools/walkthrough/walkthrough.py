@@ -23,7 +23,14 @@ countdowns run, toasts come and go, sheets close by ✕ / scrim / drag where bot
 phone's back go back, in-flight screens finish by themselves. A shift ring (24 h, noon at the top) and a 12-hour
 shift clock follow the time she picks, and what she picks carries to the other screens of the same lane (the same
 first number) — the confirm, the saved screen, the toast. flow.json "lists" gives a picker's rows per chip (her
-realistic options for 4, 6, 8 … hrs); a "chip:<text>" step (spaces as _) picks that chip on arrival. Apart from
+realistic options for 4, 6, 8 … hrs); a "chip:<text>" step (spaces as _) picks that chip on arrival. flow.json "camera"
+{"picture": <Paper asset id>, "still": [screens]} turns that drawn camera picture into the phone's front camera (live,
+mirrored; the frame taken by the tap on a live screen shows on the "still" screens; no camera → the drawing). flow.json
+"voice": {screen: line} has Saathi say the line (voice_lang, default hi-IN) once per screen, or on every visit with
+"voice_repeat": true; a "voice" tap target replays it, and a voice control drawn as a ring player (svg track + progress
+circle, avatar, talking badge, done badge) fills its ring as she talks and ends full, glowing, with the replay badge.
+flow.json "cases" adds a presenter tab on the right edge: each case's "steps" are the screens a "~case:<fallback>" step takes in
+turn, then the fallback (e.g. a check that fails twice, then passes). Apart from
 those, a state Paper never drew is never invented.
 """
 import copy, html, json, os, re, struct, sys, urllib.request, zlib
@@ -311,20 +318,63 @@ def library(roots):
 
 
 # ── One screen ──────────────────────────────────────────────────────────────────────────────────────
+def find_hits(root, tap, parents):
+    """What a tap, guide or tour names: an exact label (#n = the nth), id:<layer id> or @<child path>."""
+    if tap.startswith("id:"):                           # a Paper layer by its own id: survives layers being added or moved
+        return [n for n in walk(root) if n.attrs.get("id") == tap[3:]]
+    if tap.startswith("@"):
+        try: return [find_path(root, tap[1:])]
+        except (IndexError, ValueError): return []
+    label, nth = (re.match(r"^(.*)#(\d+)$", tap).groups() if re.match(r"^.*#\d+$", tap) else (tap, None))
+    leaves = [n for n in walk(root) if n.text() == label and not any(c.text() == label for c in kids(n))]
+    hits = [tap_target(n, parents) for n in leaves]
+    return hits[int(nth) - 1:int(nth)] if nth else hits        # "Show map#3": the third one on the screen
+
+
+def guide(root, cfg):
+    """flow.json "guide" (P2 · Never stuck): mark the action(s) the coach mark lights — "target" one, or two for a free
+    choice — and the parts a "tour" lights in turn while Saathi talks. Returns the names it could not find."""
+    if not cfg: return [], None
+    parents, missing, out = parents_of(root), [], {k: v for k, v in cfg.items() if k not in ("target", "tour")}
+    targets = cfg.get("target") or []
+    for mark, t in zip("ab", [targets] if isinstance(targets, str) else targets):
+        hits = find_hits(root, t, parents)
+        if not hits: missing.append(t)
+        for h in hits[:1]: h.attrs["data-guide"] = mark
+    if cfg.get("tour"):
+        out["tour"] = []
+        for i, (t, ms) in enumerate(cfg["tour"]):         # a step can light several parts at once: ["id:no", "id:yes"]
+            found = False
+            for one in ([t] if isinstance(t, str) else t):
+                hits = find_hits(root, one, parents)
+                if not hits: missing.append(one); continue
+                hits[0].attrs["data-guide-tour"] = str(i); found = True
+            if found: out["tour"].append([str(i), ms])
+    return missing, out
+
+
+def translate(root, strings):
+    """flow.json "strings": the app's words in another language (the walkthrough is played in Hindi). An exact line
+    (or a line split over spans) is swapped; Indic text gets line height × 1.15 (type.md)."""
+    if not strings: return
+    for n in walk(root):
+        t = n.text().strip() if isinstance(n, Node) else ""
+        if not t or t not in strings or any(isinstance(c, Node) and c.text().strip() == t for c in n.children): continue
+        new = strings[t]
+        n.children = [new]
+        lh = px(n.style.get("lineHeight"))
+        if lh and re.search(r"[ऀ-ॿ]", new): n.style["lineHeight"] = f"{round(lh * 1.15, 1):g}px"
+        n.style.pop("whiteSpace", None) if len(new) > len(t) + 6 else None
+
+
 def wire(root, taps):
     parents, missing = parents_of(root), []
     for tap, go, *when in taps:
         if tap == "keypad":
             hits = keypad(root, parents)
             for h in hits: h.attrs["data-key"] = h.text()
-        elif tap.startswith("@"):
-            try: hits = [find_path(root, tap[1:])]
-            except (IndexError, ValueError): hits = []
         else:
-            label, nth = (re.match(r"^(.*)#(\d+)$", tap).groups() if re.match(r"^.*#\d+$", tap) else (tap, None))
-            leaves = [n for n in walk(root) if n.text() == label and not any(c.text() == label for c in kids(n))]
-            hits = [tap_target(n, parents) for n in leaves]
-            if nth: hits = hits[int(nth) - 1:int(nth)]          # "Show map#3": the third one on the screen
+            hits = find_hits(root, tap, parents)
         if not hits: missing.append(tap)
         for h in hits:
             h.attrs["data-go"] = go
@@ -576,6 +626,18 @@ def prepare(roots, spec):
     for sid, (a, root) in roots.items():
         missing = wire(root, spec["taps"].get(sid, []))
         missing += intro(root, spec.get("intro", {}).get(sid))
+        if sid in spec.get("saathi", {}):                # Saathi drawn on a screen where a tap on her does something else: she still ripples while she talks
+            hits = find_hits(root, spec["saathi"][sid], parents_of(root))
+            if not hits: missing.append(spec["saathi"][sid])
+            for h in hits[:1]: h.attrs["data-saathi"] = ""
+        gmiss, gcfg = guide(root, spec.get("guide", {}).get(sid))
+        missing += gmiss
+        if gcfg is not None: root.attrs["data-guide-cfg"] = json.dumps(gcfg, ensure_ascii=False)
+        if spec.get("raster"):                           # the screen is the frame's own render: tap areas over a picture, nothing to fit
+            root.style.pop("position", None)
+            out[sid] = (a, root, missing, {})
+            continue
+        translate(root, spec.get("strings", {}))
         found = behave(root, bodies, swaps)
         nav_h = 0
         for n in list(walk(root)):                       # the phone draws its own navigation bar
@@ -647,12 +709,23 @@ def paths(root, pre=""):
     return out
 
 
+def bare(st):
+    """A step without its verb: 'back:2.1' / '~2.1' / '~case:1.5' (the case's next screen, else 1.5) → the screen id."""
+    return re.sub(r"^(back:|~)?(case:)?", "", st)
+
+
+def case_steps(spec):
+    """flow.json "cases": every screen a case can go to, and where each case starts."""
+    c = spec.get("cases") or {}
+    return [st for it in c.get("items", []) for st in it.get("steps", []) + it.get("restart", c.get("restart", "")).split()]
+
+
 def check(project, flow):
     d, spec = load(project, flow)
     meta, roots = screens(d)
     prepared, _ = prepare(roots, spec)
     ids = set(prepared)
-    steps = lambda g: {re.sub(r"^(back:|~)", "", st) for st in g.split() if not st.startswith("chip:")}
+    steps = lambda g: {bare(st) for st in g.split() if not st.startswith("chip:")}
     into = set()
     for rules in spec.get("fields", {}).values():
         for _, g in rules: into |= steps(g)
@@ -660,26 +733,29 @@ def check(project, flow):
         for t, g, *when in taps:
             into |= steps(g)
             for w in (when[0] if when else []): into |= steps(w[1])
+    into |= {bare(st) for st in case_steps(spec)}
     problems = []
+    bad = [st for st in case_steps(spec) if st != "back" and bare(st) not in ids]
+    if bad: problems.append(f"cases: {', '.join(bad)} is not a screen")
     if spec.get("start") not in ids: problems.append(f"start {spec.get('start')!r} is not a screen")
     for sid, taps in spec["taps"].items():
         if sid not in ids: problems.append(f"{sid}: in flow.json but not on the Paper page any more")
         for t, g, *when in taps:
             for go in [g] + [w[1] for w in (when[0] if when else [])]:
                 bad = [st for st in go.split() if st not in ("back", "dismiss", "sheet", "speak", "voice") and
-                       not st.startswith("chip:") and re.sub(r"^(back:|~)", "", st) not in ids]
+                       not st.startswith("chip:") and bare(st) not in ids]
                 if bad: problems.append(f"{sid}: {t!r} goes to {go!r} — {', '.join(bad)} is not a screen")
     for sid, rules in spec.get("fields", {}).items():
         for match, go in rules:
-            bad = [st for st in go.split() if st != "back" and re.sub(r"^(back:|~)", "", st) not in ids]
+            bad = [st for st in go.split() if st != "back" and bare(st) not in ids]
             if bad: problems.append(f"fields {sid}: {match!r} goes to {go!r} — {', '.join(bad)} is not a screen")
     for sid, go in spec.get("onback", {}).items():
-        bad = [st for st in go.split() if st != "back" and re.sub(r"^(back:|~)", "", st) not in ids]
+        bad = [st for st in go.split() if st != "back" and bare(st) not in ids]
         if bad: problems.append(f"onback {sid}: {go!r} — {', '.join(bad)} is not a screen")
     for sid, (go, ms, *when) in spec.get("auto", {}).items():
         if sid not in ids: problems.append(f"auto {sid}: not a screen")
         for g in [go] + [w[1] for w in (when[0] if when else [])]:
-            bad = [st for st in g.split() if st != "back" and re.sub(r"^(back:|~)", "", st) not in ids]
+            bad = [st for st in g.split() if st != "back" and bare(st) not in ids]
             if bad: problems.append(f"auto {sid}: goes to {g!r} — {', '.join(bad)} is not a screen")
     for sid in spec.get("lists", {}):
         if sid not in ids: problems.append(f"lists {sid}: not a screen")
@@ -699,6 +775,7 @@ def trails(spec, ids):
     def step(stack, go):
         s = list(stack)
         for st in go.split():
+            st = re.sub(r"^(~?)case:", r"\1", st)        # a case's step: the trail follows its fallback
             if st in ("dismiss", "sheet", "speak", "voice") or st.startswith("chip:"): continue
             if st == "back":
                 if len(s) > 1: s.pop()
@@ -734,7 +811,12 @@ def build(project, flow):
         auto = ""
         if sid in spec.get("auto", {}):                  # an in-flight screen moves on by itself: [target, ms, conditions?]
             go, ms, *when = spec["auto"][sid]
-            auto = f' data-auto="{html.escape(go)}" data-auto-ms="{int(ms)}"'
+            if ms == "video":                              # on when the screen's video has played to the end
+                auto = f' data-auto="{html.escape(go)}" data-auto-video="1"'
+            elif isinstance(ms, str) and ms.startswith("voice"):   # on when Saathi has said the line, after a pause
+                auto = f' data-auto="{html.escape(go)}" data-auto-voice="{int(ms[6:] or 0)}"'
+            else:
+                auto = f' data-auto="{html.escape(go)}" data-auto-ms="{int(ms)}"'
             if when: auto += f' data-auto-when="{html.escape(json.dumps(when[0], ensure_ascii=False))}"'
         if sid in spec.get("fields", {}):                # what she types picks where the field's search goes
             auto += f' data-fields="{html.escape(json.dumps(spec["fields"][sid], ensure_ascii=False))}"'
@@ -742,8 +824,20 @@ def build(project, flow):
             auto += f' data-onback="{html.escape(spec["onback"][sid])}"'
         if sid in spec.get("intro", {}):                 # an intro builds the screen up to what Paper drew
             auto += f' data-intro="{"confetti" if spec["intro"][sid].get("confetti") else "plain"}"'
+        if sid in spec.get("fill", {}):                  # a button that fills up and then does its own tap: {"target": "cta", "ms": 6000}
+            auto += f' data-fill="{html.escape(json.dumps(spec["fill"][sid]))}"'
+        if sid in spec.get("scroll", {}):                # a screen taller than the phone opens scrolled to its lit part (flow.json "scroll": {sid: px})
+            y = spec["scroll"][sid]; y, ms = (y if isinstance(y, list) else [y, 500])   # [px, ms]: scroll there after ms (default 500)
+            auto += f' data-scroll-y="{int(y)}" data-scroll-ms="{int(ms)}"'
         if sid in spec.get("voice", {}):                 # Saathi's line for this screen (voice-prompt.md): said on first visit, again on tap
             auto += f' data-voice="{html.escape(spec["voice"][sid])}"'
+        if "data-guide-cfg" in root.attrs:               # the guidance ladder for this screen (P2 · Never stuck)
+            auto += f' data-guide="{html.escape(root.attrs.pop("data-guide-cfg"))}"'
+        cam = spec.get("camera")                         # the drawn camera picture → her front camera: live, or the frame she took
+        if cam:
+            for n in walk(root):
+                if cam["picture"] in n.style.get("backgroundImage", ""):
+                    n.attrs["data-camera"] = "still" if sid in cam.get("still", []) else "live"
         sections.append(f'<section class="screen" data-id="{sid}" data-title="{html.escape(title)}" data-bg="{html.escape(bg)}"{auto} hidden>'
                         f'{to_html(root)}</section>')
     ids = {t: i for i, t in enumerate(sorted(swaps))}
@@ -756,10 +850,13 @@ def build(project, flow):
         fj = os.path.join(pdir, f, "flow.json")
         if f.startswith((".", "_")) or not os.path.exists(fj): continue
         o = json.load(open(fj))
-        siblings.append({"label": o.get("switch_label") or o.get("short_name") or o["name"], "href": f"../{f}/index.html", "on": f == os.path.basename(d),
-                         "order": order_key(o["start"]) if o.get("start") else (99, 0, "")})
+        mine = f == os.path.basename(d)
+        siblings.append({"label": o.get("switch_label") or o.get("short_name") or o["name"], "href": f"../{f}/index.html", "on": mine,
+                         "self": mine, "order": order_key(o["start"]) if o.get("start") else (99, 0, "")})
         for e in o.get("entries", []):              # extra ways into a flow, e.g. straight to its early payout screen
-            siblings.append({"label": e["label"], "href": f"../{f}/index.html#{e['screen']}", "on": False, "order": order_key(e["screen"])})
+            # "screens": the entry's own part of the flow; while she is on one of them, its pill is the lit one
+            siblings.append({"label": e["label"], "href": f"../{f}/index.html#{e['screen']}", "on": False, "order": order_key(e["screen"]),
+                             "screens": e.get("screens", []) if mine else []})
     siblings.sort(key=lambda x: x.pop("order"))
     tpl = open(os.path.join(HERE, "shell.html")).read()
     widths = [float(a["width"]) for a, *_ in prepared.values()]
@@ -768,8 +865,13 @@ def build(project, flow):
                .replace("__TITLE__", html.escape(spec["name"])).replace("__START__", start)
                .replace("__HINTS__", "true" if spec.get("hints", False) else "false")
                .replace("__VOICE_LANG__", spec.get("voice_lang", "hi-IN"))
+               .replace("__VOICE_REPEAT__", "true" if spec.get("voice_repeat") else "false")
+               .replace("__SWITCH_OPEN__", "true" if spec.get("switcher") == "open" else "false")
+               .replace("__RASTER_H__", f'{spec.get("raster_h") or max(float(a["height"]) for a, *_ in prepared.values()):g}' if spec.get("raster") else "0")
+               .replace("__GATE__", json.dumps(spec.get("gate", ""), ensure_ascii=False))
                .replace("__SIBLINGS__", json.dumps(siblings if len(siblings) > 1 else [], ensure_ascii=False))
                .replace("__TRAILS__", json.dumps(trails(spec, set(prepared)), ensure_ascii=False))
+               .replace("__CASES__", json.dumps(spec.get("cases") or {}, ensure_ascii=False).replace("</", "<\\/"))
                .replace("__LISTS__", json.dumps(spec.get("lists", {}), ensure_ascii=False).replace("</", "<\\/"))
                .replace("__W__", f'{max(set(widths), key=widths.count):g}'))
     open(os.path.join(d, "index.html"), "w").write(page)

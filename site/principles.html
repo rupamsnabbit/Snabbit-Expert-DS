@@ -152,8 +152,41 @@ hr{display:none}
 <li>Everything on the screen either helps her decide to take the action or is removed — including things that are true and related but not needed for this step (P1 · <em>Related is not needed</em>).</li>
 <li>Where two outcomes are both legitimate (accept / decline), the safer or more common one is primary; the other is secondary and placed away from it, not mirrored beside it.</li>
 </ul>
+<p><strong>Never stuck — the guidance ladder</strong> (the design lead, 2026-11-25; <code>DECISIONS.md</code>). Wherever she has to act to move
+on, the app helps her the moment she stops moving. Two rungs, the same on every screen:</p>
+<ol>
+<li><strong>Coach mark at 10 s.</strong> If the next action has not been taken 10 s after the screen settles, the coach mark
+   appears at once: the screen dims, the next action is lifted out of the dim and highlighted, it <strong>bounces</strong>, and a
+   <strong>finger</strong> taps it. The finger appears at the centre of the screen, where her eyes are, and glides to the action
+   before it starts tapping (the lead, 2026-11-25). When the action is a choice (yes / no), one light goes around both answers as a group and the finger
+   moves between them, pressing each for the same time — never one lit on its own, never the finger resting on one, which
+   reads as "tap this one" (the lead, 2026-11-25).</li>
+<li><strong>Saathi at 10 s more.</strong> If she still does nothing, Saathi talks: the <em>Saathi final</em> player ripples while Saathi
+   asks, aloud, to be tapped. No words on screen — she is listening, not reading. A tap on Saathi always helps: Saathi says what to do again and shows the coach mark. Saathi is the one place she can go when she
+   is stuck, so she is told this the first time they meet (the training intro), and Saathi is on every screen where
+   she has to act — except a question screen, where the question itself plays on a loop and is the voice (the lead,
+   2026-11-25).</li>
+</ol>
+<p><strong>On a question, Saathi explains before she waits</strong> (the lead, 2026-11-25). The picture is lit (everything else dimmed)
+for as long as Saathi talks — the answers are never lit one by one (the lead, 2026-11-25: one answer lit, or lit first,
+reads as "tap this one"). The light follows her voice, not a clock. When she has finished, the screen is clean — a question is never lit all the time, a constant light
+reads as pressure (the lead, 2026-11-25). The answers are nudged now and then: 5 s after she finishes, one light goes
+around both answers as a group and the finger moves between ✕ and ✓, pressing each for the same time, for about 5 s;
+then the screen is clean again for 10 s, and the nudge comes back. Every second nudge, Saathi asks the question again,
+and the light stays until she has asked. A tap anywhere else brings a nudge at once. After a wrong answer, <em>वीडियो फिर से देखें</em> starts pale and fills with red, left to right, over 6 s;
+when it is full and Saathi has finished, the video plays again by itself (a tap goes at once) — no coach mark on top (the
+lead, 2026-11-25). <strong>A wrong tap is answered with the finger, on every screen that has an action</strong> (the lead, 2026-11-26):
+a tap anywhere that is not an action brings the dim and the finger to the right next action at once — before Saathi
+has finished, in the quiet between nudges, and on the filling red button. Saathi says where to tap only if she is not
+mid-line; her line is never cut. Any other real action on the screen still works under the dim. Every answer can be
+tapped at every step.</p>
+<p>A first-time action is coached from the start, without the wait: the first <em>Start Training</em> has the finger on it as
+soon as Saathi has been introduced. Nothing nudges while a video plays or Saathi speaks; the 10 s counts from the
+moment she could act. The ladder needs the timeout and motion tokens listed in <code>DECISIONS.md</code> 2026-11-25.</p>
 <p class="lbl">Checks</p>
 <ul>
+<li class="chk">Does every screen with a next action have its coach-mark state (dimmed, highlighted, bouncing, finger) and its Saathi state drawn?</li>
+<li class="chk">Is Saathi on this screen, and does a tap on Saathi help?</li>
 <li class="chk">Can you name the one action this screen exists for?</li>
 <li class="chk">Is it reachable with the thumb of the hand holding the phone?</li>
 <li class="chk">Is anything on the screen not helping her take that action?</li>
@@ -388,7 +421,7 @@ hr{display:none}
 </table></div>
 <hr />
 <h2 id="vocabulary">Vocabulary</h2>
-<p>Use these words everywhere — UI, code, docs, training. Do not introduce synonyms.</p>
+<p>Use these words everywhere — UI, code, docs, training. Do not introduce synonyms. <strong>A word already on a current screen is the word</strong> (<code>CLAUDE.md</code> § The visual law): if this table and a current frame disagree, the frame is right and this table is updated.</p>
 <div class="tbl-wrap"><table>
 <thead>
 <tr>
@@ -424,9 +457,14 @@ hr{display:none}
 <td>The bigger place a hood sits in (<em>Koramangala</em>, <em>Bommanahalli</em>). Used only as a list heading or a card's second line</td>
 </tr>
 <tr>
+<td>Login / Logout</td>
+<td>sign in, start shift, punch</td>
+<td>Starting and ending her working day (<em>Login</em>, <em>Login by 6:50 AM</em>, <em>Late Login</em>, <em>Emergency Logout</em>, <em>Auto Logout</em>). The word on the current screens (2026-11-13)</td>
+</tr>
+<tr>
 <td>Check in / Check out</td>
 <td>login, punch, attendance</td>
-<td>Arriving at / leaving a customer's home</td>
+<td>Arriving at / leaving a customer's home. Not the same as Login</td>
 </tr>
 <tr>
 <td>Earnings</td>
@@ -454,9 +492,9 @@ hr{display:none}
 <td>The safety trigger</td>
 </tr>
 <tr>
-<td>Shield</td>
-<td>safety mode, Kavach</td>
-<td>The in-job safety feature set</td>
+<td>Kavach</td>
+<td>safety mode, Shield (on a screen)</td>
+<td>The in-job safety feature set — <em>Snabbit Kavach</em> on every screen. <em>Shield</em> remains the component name in specs and code only (decided 2026-11-13)</td>
 </tr>
 <tr>
 <td>Hub</td>

@@ -9,14 +9,16 @@ Status: **seed**. Populated fully during the Button, Tab bar and Job-alert specs
 | Phosphor icon | Meaning in the Expert app | Weight | Appears in |
 | --- | --- | --- | --- |
 | `check` | Confirm / accept / done | regular | Accept job, Mark done |
-| `x` | Close / dismiss; **remove this value** — takes one picked value back out of a selection (the same *take it away* gesture, applied to a pick instead of a layer). Never *delete* her data, *decline* a job or *wrong* (that is `x-circle`) | regular | Sheets, banners; trailing ✕ on Chip `removable`, the picked-areas strip (`projects/hood-shift-change`, 2026-10-07) |
+| `x` | Close / dismiss; **remove this value** — takes one picked value back out of a selection (the same *take it away* gesture, applied to a pick instead of a layer). Also **deny this job** on a job offer: a plain white ✕ (no disc, no fill) on the dark scrim just above the New Job sheet's top-right corner, 44 dp target — quiet but where a *no* is looked for (Paper *New Job · earnings sheet*, 2026-11-27 — **proposed**; replaces the round neutral button beside *Accept Job* tried 2026-11-25). Tapping it never denies at once; it opens the *You will lose ₹…* warning, and *Deny Job* there is the real step. Never *delete* her data or *wrong* (that is `x-circle`) | regular | Sheets, banners; trailing ✕ on Chip `removable`, the picked-areas strip (`projects/hood-shift-change`, 2026-10-07); deny button beside Accept Job (2026-11-25) |
 | `map-pin` | Job location / distance; **show this place on a map** | regular | Job alert, job card, the *Show map* text button on the SelectionCard `rich` shift option (`projects/hood-shift-change`, 2026-10-01; it replaced the pin after the area · km line). Never as a map marker — markers carry `house` / `graduation-cap` |
 | `house` | Customer's home (map marker) | fill | MapMarker `job` |
 | `navigation-arrow` | Her heading | fill | MapMarker `me` |
 | `arrow-square-out` | Opens another app (maps) | regular | MapSnippet *Show directions* |
 | `clock` | Duration / time; **waiting until a time** — money on its way, a payout on hold | regular | Job alert, shift; payout status line `sent` / `held`, Tag *On its way* (`patterns/payout.md` § 2, 2026-10-23) |
+| `clock-counter-clockwise` | **Past money movements** — opens her history (recent withdrawals) | regular | Early payout header, dial-first variant (`projects/payouts-revamp`, 2026-11-17) |
+| `hand-pointing` | **Do this here** — a hand that demonstrates a tap or a drag inside a Coachmark tour. It always moves; it is never a static "tap here" mark on a screen | fill | Coachmark demo, early payout guide (`projects/payouts-revamp`, 2026-11-18) |
 | `currency-inr` | Earnings tab / amount | regular / fill when selected | Bottom tab bar, job alert, earnings, payout |
-| `spray-bottle` | Home tab — her tool; already learned in the shipped app | regular / fill when selected | Bottom tab bar |
+| `spray-bottle` | Home tab — her tool; already learned in the shipped app. Also **this job** — the job icon in the *New Job* title, reused as the line for this job's pay on a deny warning (2026-11-26, **proposed**; a second meaning, for review) | regular / fill when selected | Bottom tab bar; Job States title; deny warning breakdown |
 | `scissors` | The **Waxing & Threading** pouch. Never *cut*, *trim* or *delete* — in this app the shears mean one pouch | regular | Inventory: pouch tile, pouch row |
 | `paint-brush` | The **Hair & Bleach** pouch. Never a generic *edit* or *customise* | regular | Inventory: pouch tile, pouch row |
 | `hand-soap` | The **Pedicure & Manicure** pouch. Never *wash your hands* as an instruction | regular | Inventory: pouch tile, pouch row |
@@ -26,7 +28,7 @@ Status: **seed**. Populated fully during the Button, Tab bar and Job-alert specs
 | `siren` | SOS | fill | SOS control — this icon is used for nothing else |
 | `shield-check` | Shield / Kavach active | fill | In-job header |
 | `speaker-high` | **Listen** — this can be heard; tap to hear it (the `inline` voice control). Never the replay of a finished voice (that is `arrow-counter-clockwise`) | regular · fill while playing | Voice prompt `inline`, Coachmark, HeaderNav trailing |
-| `speaker-slash` | Sound / autoplay off | regular | VoicePrompt bar toggle, Coachmark muted state |
+| `speaker-slash` | Sound / autoplay off; also *no noise around you* — the quiet place she trains in | regular · fill inside a pictogram | VoicePrompt bar toggle, Coachmark muted state; TC-less training intro beat 1 (`projects/tc-less-revamp`, 2026-11-25) |
 | `play` | Play / **resume** (voice or clip) — it has not played yet, or it stopped midway. Never *play again* after it finished | fill | VoicePrompt bar disc (idle, paused), Saathi ring control, HowToClip card |
 | `arrow-counter-clockwise` | **Replay from the start** — a voice or clip that has finished; tap to hear it again | regular · bold on the 12 dp Saathi badge (emphasis) | HowToClip player; VoicePrompt `finished` disc and the Saathi ring control with the glow (`projects/hood-shift-change`, 2026-11-13) |
 | `pause` | Pause spoken guidance | fill | VoicePrompt bar disc while playing |
@@ -84,8 +86,13 @@ Status: **seed**. Populated fully during the Button, Tab bar and Job-alert specs
 | `cell-signal-low` / `wifi-slash` | Weak signal / offline | regular | Banner offline, EmptyState offline |
 | `crosshair` | Recentre map | regular | The one floating map control (IconButton) |
 | `minus` | Indeterminate (parent "select all") | bold | Checkbox |
-| `receipt` | Payout history | regular | Earnings statement row |
+| `receipt` | Payout history; the pay breakup of one job | regular | Earnings statement row; See Breakup / Hide Breakup toggle on the New Job sheet (Paper, 2026-11-27, proposed) |
 | `hand-coins` | Early payout | regular | Earnings statement row |
+| `arrows-left-right` | Switch to the other payout: the badge on the small circle that swaps Early Payout between job earnings and referral | bold, white on a pink-600 disc | Early Payout hero switcher (*Payout switcher* section, 2026-12-02, **proposed**) |
+| `moped` | Vehicle EMI — the instalment cut for her two-wheeler | duotone | Pay Summary deduction row |
+| `glass-broken` *(Snabbit custom)* | Damage recovery: money cut for something she broke on a job. A wine glass broken into two pieces, the *fragile* sign | duotone | Pay Summary deduction row. Drawn on Phosphor's grid: `projects/payouts-revamp/assets/icons/glass-broken-duotone.svg` |
+| `bed` | Paying Guest deposit recovery — her PG stay | duotone | Pay Summary deduction row |
+| `thief-face` *(Snabbit custom)* | Loss recovery: money cut for something taken from a customer. A face with a robber's eye mask | duotone | Pay Summary deduction row. Drawn on Phosphor's grid: `projects/payouts-revamp/assets/icons/thief-face-duotone.svg` |
 | `clock-clockwise` | Time added (job extended) | regular | Tooltip `status` success on the Timer |
 | `tote` | A pouch in her kit bag — one of the five service pouches | regular | Bag check pouch rows, live inventory |
 | `package` | A product she carries or is being sent; the *Packed* stage of a refill order | regular | Bag check refill rows, refill tracker, ledger |
@@ -115,5 +122,13 @@ Status: **seed**. Populated fully during the Button, Tab bar and Job-alert specs
 | `briefcase` | **Earned** — what her jobs paid, before anything was added or taken. The first of the three money buckets on every Statement (`patterns/earnings.md`). Never *work* as a tab or *job* (a job row carries the customer's Avatar) | regular | Statement bucket row, month · day · job |
 | `arrow-circle-up` | **Added** — what the company put in on top of her work: the guaranteed top-up, overtime, bonuses, tips. Never a Stat delta (that is `arrow-up`) and never *add one more* (that is `plus-circle`) | regular | Statement bucket row |
 | `arrow-circle-down` | **Taken** — what came out of her pay: products from her kit, the daily pass, red cards, EMIs, tax, cash she already collected. A fact, not a penalty — the row is `textPrimary`. Never a Stat delta (that is `arrow-down`) | regular | Statement bucket row |
+| `backpack` | **Work pay** on a job offer — what this job pays for her hours (*1 hr ₹100*). Never her kit bag (that is `bag`), a pouch (that is `tote`) or *Earned* on a Statement (that is `briefcase`) | regular (fill is the drawn alternative) | Earnings rows on the New Job sheet, Denial Screens long-distance tries (Figma *Expert App (Rupam)*, 2026-11-25 — **proposed**; not yet in the DS icon library, local components wait beside the section) |
+| `footprints` | **How far she walks** to a job on a job offer (*1.0 km*) and the **Travel Pay** it earns — a trial in place of `road-horizon`, which read as a road sign. Never steps counted, a walking route on a map (that is the drawn route) or *check in* | fill | Distance tile and Travel Pay row on the New Job sheet (Paper *New Job · earnings sheet*, 2026-11-27 — **proposed, on trial**) |
+| `barbell` | **Work** on a job offer — the hours of effort the job takes (*1 hr*) and the **Work Pay** for it — a trial in place of `backpack`. Never fitness, strength or a gym | fill | Work tile and Work Pay row on the New Job sheet (Paper *New Job · earnings sheet*, 2026-11-27 — **proposed, on trial**) |
+| `road-horizon` | **Travel pay and the job's distance** — what the trip to this job pays (*1.1 km ₹30*) and the distance tag on the earnings card (*1.6 km*). Never the job's place (that is `map-pin`) or directions (that is `arrow-square-out`) | regular | Earnings rows and the distance tag on the New Job sheet (Figma *Expert App (Rupam)*, 2026-11-25 — **proposed**) |
+| `timer` | **Check in by a time** for a bonus (*Check In by 7:45 PM ₹5*). Never a running countdown (that is the Timer's ring), a duration (that is `hourglass`) or *waiting until a time* (that is `clock`) | regular | Earnings rows on the New Job sheet (Figma *Expert App (Rupam)*, 2026-11-25 — **proposed**) |
+| `snowflake` | **Winter bonus** — extra pay for working in the cold season (*Winter Bonus (1 hour)*). Never *cold* as a warning or *frozen* | regular | Earnings rows on the New Job sheet, Season bonus section (Figma *Expert App (Rupam)*, 2026-11-25 — **proposed**) |
+| `cloud-rain` | **Monsoon bonus** — extra pay for working in the rains (*Monsoon Bonus (1 hour)*). Never a weather warning | regular | Earnings rows on the New Job sheet, Season bonus section (Figma *Expert App (Rupam)*, 2026-11-25 — **proposed**; not yet in the DS icon library) |
+| `wallet` | **Earned today** — the money she has already made today, on a deny warning (*₹650*). Never a payout or her bank (that is `bank`) | regular | Deny warning breakdown, Denial Screens (Figma *Expert App (Rupam)*, 2026-11-26 — **proposed**) |
 
 Not icons: smileys for Rating and the mascot are illustrations, not Phosphor glyphs — they live in the illustration library.

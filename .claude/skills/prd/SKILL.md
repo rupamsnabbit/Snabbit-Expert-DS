@@ -123,15 +123,17 @@ Nothing is drawn before step 4 of the read (tier named). Deliver step 6: referen
 
 `patterns/<flow>.md`, following the shape of `patterns/insurance.md`: the one rule for this flow, where it lives, the flow diagram, screen by screen with real strings, the five states, voice lines (P4), the word table, what changes from the shipped screens, open questions, and the ticked checklist for the flow. Name the tier at the top and link the reference read.
 
-Copy follows `foundations/content.md`. Strings are real, in all four languages' worth of room. Never *OK*, *Submit*, *Continue*.
+Copy: a label that exists on a current screen stays as it is; only new strings are written, per `foundations/content.md` and `principles/CRAFT.md` § Words. Strings are real, in all four languages' worth of room. Never *OK*, *Submit*, *Continue*.
 
 If Step 1 said *variant of*, this is a section inside the existing pattern instead — same rigour, no duplicate file.
 
-**Before any artboard: `projects/<slug>/BUILD.md`.** One row per region of every screen — *Built from · Source ·
-Inherits · Tried first* — sources in the fixed order shipped app → `patterns/` → `components/` → Mobbin → invention
-(`CLAUDE.md` § Before you draw a screen). Read all three system sources first, every time, not from memory. A screen
-drawn without its rows is Tier 0 and is redrawn; a Mobbin row without *Tried first* is rejected. Then draw in Paper
-on the 360 × 800 baseline, tokens by variable only (`CLAUDE.md` → *Designing on Paper*). Screens that become evidence export to `references/<slug>-<screen>/` with a short `.md`.
+**Before any artboard: `projects/<slug>/BUILD.md`.** First the *From* map — one line per screen: the current Figma
+frame it starts from (`references/SCREENS.md` § *Current working files*) and what changes on it. Then one row per
+region that is changed or new — *Built from · Source · Inherits · Tried first* — sources in the fixed order current
+Figma frame → shipped app → `patterns/` → `components/` → Mobbin → invention (`CLAUDE.md` § The visual law, § Before
+you draw a screen). A screen with no *From* line is Tier 0 and is redrawn; a Mobbin row without *Tried first* is
+rejected. Then draw in Paper: import each source frame at 393 × 852, check it against its Figma screenshot, and only
+then make the change (`CLAUDE.md` → *Designing on Paper*; `principles/CRAFT.md`). Screens that become evidence export to `references/<slug>-<screen>/` with a short `.md`.
 
 ## Step 6 — Publish and record
 

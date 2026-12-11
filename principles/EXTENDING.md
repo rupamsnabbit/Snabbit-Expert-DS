@@ -69,7 +69,8 @@ section exists so that reading it is the first step, not a thing to remember.
 *Built from · Source · Inherits · Tried first* (format in `CLAUDE.md` § Before you draw a screen). Two rules the
 table enforces that prose did not:
 
-- **Sources in fixed order** — shipped app → `patterns/` → `components/` → Mobbin → invention. A region may not
+- **Sources in fixed order** — current Figma frame → shipped app → `patterns/` → `components/` → Mobbin → invention
+  (`CLAUDE.md` § The visual law, 2026-11-13: the current frame is how the screen looks; the rest say what a changed region is built from). A region may not
   cite a later source while an earlier one has a match, and a Mobbin or invention row must list what was tried.
 - **Partial reuse is still reuse.** When no whole component fits, the region inherits the **anatomy** of the nearest
   one — heights, type roles, spacing, formats, divider rules — and the *Inherits* column names it. A row of amounts

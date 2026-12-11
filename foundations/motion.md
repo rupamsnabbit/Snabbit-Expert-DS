@@ -38,7 +38,7 @@ Values that were off the scale in earlier specs (60, 120, 150, 250) are mapped a
 | `easing.move` | `cubic-bezier(0.4, 0, 0.2, 1)` | Moving while on screen: Tabs indicator, PageIndicator pill, Segmented selection |
 | `easing.linear` | `linear` | Anything that measures time: hold fills, Timer ring, ProgressBar, shimmer, spin. A curve here would lie about time |
 
-No springs, bounces or overshoots except the single `emphasis` scale on a reached goal. Nothing parallax, nothing that follows the finger except the sheet's drag handle.
+No springs, bounces or overshoots except the single `emphasis` scale on a reached goal and the guidance bounce (the coach-marked action; Saathi's nudge is a ripple, not a bounce; `DECISIONS.md` 2026-11-25). Nothing parallax, nothing that follows the finger except the sheet's drag handle.
 
 ---
 
@@ -71,7 +71,7 @@ The Timer's own thresholds (attention at 50 %, urgent at 20 %, absolute 5 min / 
 
 - No screen transitions beyond the platform default; the app does not slide, zoom or fade between screens — the header title and the tab bar carry continuity.
 - No loading animation other than Skeleton shimmer and the Spinner; no custom loaders, no mascots waving.
-- No idle animation anywhere: nothing moves on a screen she is not touching, except a live Timer, a live record dot and an auto-advancing promo carousel (which stops after one loop).
+- No idle animation anywhere: nothing moves on a screen she is not touching, except a live Timer, a live record dot, an auto-advancing promo carousel (which stops after one loop) and the guidance ladder — the bouncing coach-marked action with its finger, and the rippling, talking Saathi — which moves *because* she is not touching the screen (P2 · *Never stuck*).
 - No confetti. The one celebration is the 800 ms accept moment, and reduced motion makes it a static check.
 - No animated icons; Phosphor glyphs swap, they do not morph (a caret rotates 180° over `standard` — that is the exception, and it is a transform).
 
