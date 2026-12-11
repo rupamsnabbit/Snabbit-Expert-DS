@@ -355,7 +355,7 @@ hr{display:none}
 <script>
 (function(){
 const links=[...document.querySelectorAll('#nav a')];
-const targets=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const targets=links.map(a=>a.getAttribute('href')).filter(h=>h&&h.charAt(0)==='#').map(h=>document.getElementById(decodeURIComponent(h.slice(1)))).filter(Boolean);
 if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));}});},{rootMargin:'-10% 0px -80% 0px'});
   targets.forEach(t=>io.observe(t));
