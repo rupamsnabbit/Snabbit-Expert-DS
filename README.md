@@ -16,7 +16,7 @@ foundations/
   accessibility.md   Measured contrast, targets, focus, screen reader, the test pass
   content.md         How the app talks: register, actions, states, formats, spoken copy, four languages, vocabulary, banned words
 principles/
-  PRINCIPLES.md      Persona, 9 principles, reference case, acceptance checklist
+  PRINCIPLES.md      Persona, 10 principles, reference case, acceptance checklist
   EXTENDING.md       Tiers, rule of three, reference-read procedure, brief template
 components/          One spec per core component (49) + 2 compositions; live page per spec under site/components/
 patterns/            One flow per file (10)

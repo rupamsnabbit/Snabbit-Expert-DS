@@ -341,6 +341,18 @@ From `projects/payouts-revamp` (monthly payout visibility, early payout visibili
 
 **Revisit if.** The package ships a component whose look differs from Figma — then the package is what experts see and the lead decides which moves.
 
+## 2026-12-11 — The persona is rewritten from field research; P10 · Nothing she taps can hurt her
+
+**Decision.** `principles/PRINCIPLES.md` § *Who we design for* is rewritten from the design lead's research notes (a usability test of the learning flow, hood visits, training-centre visits; findings F1–F30, kept internally). Three lines the notes prove wrong are corrected in P1, P3 and P4. One principle is added: **P10 · Nothing she taps can hurt her**. Nothing else in the principles changes.
+
+**Why.** The old persona described a more confident and more literate person than the one the research met. It said *she is not illiterate*; some experts cannot read, and many listen to the app with the phone at their ear and never look at it. It said explaining more is talking down to her; that is true of her work and false of the phone, where she is scared, does not explore and waits for a person. It said her screen is small; most phones are large, cracked and have weak speakers. And nothing in the nine principles answered the fear that sits behind most of the findings: fear of the wrong tap, and fear that speaking up brings a penalty.
+
+**What was deliberately not made a rule** (the lead, 2026-12-11: the notes are to be empathised with, not turned into hard rules for the UI). That she looks at the middle of the screen, taps what lights up first, does not see a plain pink button as pressable, cannot tell pick-one from pick-many, and has stopped caring about red cards are in the persona as facts about her. Where an action sits, how soon a pointer appears and how loud a warning is stay judgement, screen by screen. The notes are one usability test and field observation; a law for every screen would over-read them and would fight the current screens.
+
+**Consequence.** `CLAUDE.md`, `AGENTS.md` and `README.md` say ten principles. P1's *why*, P3's *why* and P4's audio rule are corrected: the screen never carries essential meaning with no audio path on any flow, and audio never carries meaning alone because speakers fail. The component acceptance checklist is unchanged. The safety incidents in the notes are not copied into this public repository.
+
+**Revisit if.** A second round of research contradicts a line in the persona, or shows one of the facts left as judgement needs to become a rule.
+
 ## 2026-12-11 — The Master board is the first reference for every screen
 
 **Decision.** *Expert App (Master)* `crIpLr3EAN0l6U9s7HerTj`, page *All flows* `24:2`, is where any work on a screen starts. The design lead built it for the founder as the one place that shows every current screen of the app, and said of it: "this is somewhat like the bible". It decides **which screens the app has and which version of each is the current one**. It is indexed row by row in `references/master/README.md` (29 rows, 201 screens, read 2026-12-11).
