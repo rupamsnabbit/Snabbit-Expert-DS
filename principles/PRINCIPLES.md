@@ -8,19 +8,29 @@ Audience: design, KMP/Compose engineers, AI agents building screens, and ops/tra
 
 ## Who we design for
 
+Rewritten 2026-12-11 from the design lead's research notes: a usability test of the learning flow, hood visits and training-centre visits (findings F1–F30, kept internally). This section is a description, not a set of rules. Read it before drawing, and picture her while you draw. Where the action sits, how soon a pointer appears, how loud a warning is: those are decided screen by screen with her in mind, not by a line here.
+
 An expert is an adult professional — most often a woman from the same neighbourhood as her customers — who was doing this work informally before Snabbit and now does it on a schedule, in uniform, with a phone as her dispatcher.
 
-**She reads slowly, in her own script.** Hindi, Kannada or Marathi first; some English. Short, familiar words work. Sentences, abbreviations and anything she has to *work out* do not. She is not illiterate and must never be treated as if she were — but the app must never *depend* on reading to be safe or to earn.
+**She is good at her work and afraid of the phone.** Both are true, and they ask for different things. She does this job every day, so a screen never explains the work to her or gives the reason for a step she already knows; that is talking down to her. The phone is different. When she is stuck on a screen she does not explore. She is scared of pressing the wrong thing, and she waits for a person to help, even when the app has just told her what to do. What works is what a person beside her would do: point at the exact spot, say what it is and what it does.
 
-**She knows her job better than the app does.** She does this work every day. What she needs from a screen is what is new to her and what she could get wrong — never the obvious, never the reason for a step she already knows. Explaining more is not kinder; it is talking down to her, and it is one more line to read at the door.
+**Many experts do not read the screen, and some cannot read.** Those who read do it slowly, in their own script: Hindi, Kannada or Marathi first, some English. Many turn on text-to-speech and hold the phone to their ear, so they listen to the app and do not look at it; pictures and other visuals go unseen. The app can never depend on reading to be safe or to earn, and it cannot depend on being looked at either.
 
-**Her phone is a ₹8–15k Android.** Small screen, older OS, limited RAM, cracked glass more often than not. Data is prepaid and sometimes runs out mid-shift. Network drops in lifts, basements and stairwells — exactly where she spends her day.
+**Her phone is large, cracked and hard to hear.** A ₹8–15k Android with an older OS and limited RAM. Most are large; small phones are rare. Most screens are cracked. Many speakers are faulty, so she cannot always hear the audio properly. Data is prepaid and sometimes runs out mid-shift. Network drops in lifts, basements and stairwells — exactly where she spends her day.
 
-**She is usually moving.** Walking or on an e-bike between homes in a sub-1 km cluster, in sunlight, one-handed, bag on the other shoulder. Inside a home her hands are wet or soapy. The app is glanced at, not studied.
+**She looks at the middle of the screen and taps what lights up.** Her eyes stay at eye level; what sits lower is often missed. Whatever is highlighted, glowing or moving first gets tapped, before she has read or listened to the instruction. She taps the mascot for almost everything, as the main button or as help. A plain pink button does not always look like something she can press. A control she was never taught means nothing to her: she cannot tell *pick one* from *pick many* by the shape of the box.
+
+**She is usually moving.** Walking or on an e-bike between homes in a sub-1 km cluster, in sunlight, one-handed, bag on the other shoulder. Inside a home her hands are wet or soapy. The app is glanced at, not studied. In training, with nothing to do but watch, her attention wanders while a long video plays.
 
 **Her income depends on the app.** Punctuality, attendance and quality incentives make the difference between ₹10k and ₹35k a month. Every job accepted, every check-in on time, every tier climbed is real money. Getting this wrong is not a UX bug; it is her rent.
 
+**She stays quiet.** Experts are at the extremes: a few are very talkative, many are shy and say nothing. The silent ones fear that giving feedback will get them penalised. Her silence does not mean she understood, and it does not mean she agrees. The app cannot wait for her to ask or to complain.
+
+**Penalties have worn thin.** She has few complaints about the app or her payouts. Her main complaint is red cards: they arrive for so many things that many experts have stopped caring and carry on. A warning she sees every day has stopped being a warning.
+
 **She is motivated by progress she can see.** Tiers, streaks, contests and celebrations work — they are how she knows she is doing well. The app should be a warm, encouraging colleague who is proud of her, not a neutral tool and not a nag.
+
+**Not every home is kind to her.** She enters strangers' homes alone. Experts have told us of homes where they were not treated with respect, and of being asked for work outside the booking. The detail stays in the research notes; what the app owes her is P7.
 
 **The hardest moment is a new job arriving.** A full-screen alert with a sound and a countdown, while she may be finishing another task or crossing a road. She has seconds to understand *where, what, how long, how much* and to accept without a mistake.
 
@@ -32,7 +42,7 @@ An expert is an adult professional — most often a woman from the same neighbou
 
 Meaning is carried by icon, colour, shape and sound *together*. Text confirms; it never carries meaning alone.
 
-Why: she reads slowly and glances quickly. If understanding waits for reading, she is slower than the countdown, slower than the customer at the door, slower than the expert next to her.
+Why: some experts cannot read, most read slowly, and all of them glance. If understanding waits for reading, she is slower than the countdown, slower than the customer at the door, slower than the expert next to her.
 
 Rules
 
@@ -115,7 +125,7 @@ Checks
 
 Targets are large, spaced, and impossible to hit by accident when the mistake is expensive.
 
-Why: moving, one-handed, wet fingers, cracked screen, small phone. Mis-taps are the normal case, not the edge case.
+Why: moving, one-handed, wet fingers, cracked screen. Mis-taps are the normal case, not the edge case.
 
 Rules
 
@@ -135,13 +145,13 @@ Checks
 
 Audio is a first-class channel with the same design care as visuals — not a notification afterthought.
 
-Why: her phone is in a pocket or bag most of the shift, her eyes are on the work, and she processes spoken language faster than written.
+Why: her phone is in a pocket or bag most of the shift, her eyes are on the work, and she processes spoken language faster than written. Many experts listen to the screen with the phone at their ear and never look at it.
 
 Rules
 
 - Every time-critical event (new job, job about to start, running late, shift ending, payout credited) has a distinct sound. Sounds are a small, consistent family: the *new job* sound is never used for anything else.
 - Spoken guidance is available in the expert's chosen language for every flow an expert does alone for the first time (onboarding, first check-in, first payout) and for every error she must recover from.
-- Audio never carries meaning that is *not also* on screen; the screen never carries essential meaning that has no audio path on a first-time flow.
+- Audio never carries meaning that is *not also* on screen: many speakers are faulty, so sound can fail her. The screen never carries essential meaning that has no audio path, on any flow: some experts cannot read it and many do not look.
 - Sound respects the phone: honours silent mode except for the new-job alert and SOS, which are the two things she has told us she always wants to hear.
 - Spoken copy is written as speech — short, warm, one instruction at a time — and reviewed by a native speaker of each language before ship.
 
@@ -252,6 +262,27 @@ Checks
 - [ ] Reviewed in all four languages at the largest supported font size?
 - [ ] Any clipped, truncated or overflowing text?
 - [ ] Are numerals and formats identical across languages?
+
+### 10. Nothing she taps can hurt her
+
+Trying is safe. A wrong tap costs her nothing, and asking for help never counts against her.
+
+Why: she is afraid of the phone (*Who we design for*). Fear makes her wait for a person when she could act, and waiting costs her time and jobs. Fear of a penalty keeps her silent when something is wrong, so we never hear it. An app she is not scared of is one she learns.
+
+Rules
+
+- A wrong tap is answered with help, never with a loss. Nothing that costs her money, a red card or a job follows from one tap she could make by mistake (P3 protects the costly actions; P2's finger answers the wrong tap).
+- What she just did can be changed or undone, and the screen shows how. Where it cannot, the screen says so before she acts, not after.
+- A wrong answer tells her why, and she can try again. Nothing asks her the same thing without end: there is always a way on, or a way to a person.
+- Help and feedback are free. Asking Saathi, calling the Hub, reporting a customer or challenging a red card never brings a penalty, and the screen where she does it says so.
+- The app offers before she has to ask. Where she may be struggling it brings help to her; it does not wait for her to speak up.
+
+Checks
+
+- [ ] Tap the wrong thing on this screen: did she lose anything?
+- [ ] Can she change or undo what she just did, and can she see how?
+- [ ] If she gets it wrong three times, is there a way out other than trying again?
+- [ ] Does anything on this screen make asking for help look risky?
 
 ---
 

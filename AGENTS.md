@@ -32,7 +32,7 @@ A row in this table is closed by updating the spec or token to match, never by r
 ## Read before doing anything
 
 0. **The nearest current frame.** `references/master/README.md` (the Master board: every current screen, by stage, with node ids), then `references/current/README.md` (frames already imported into the Paper library) and `references/SCREENS.md` § *Current working files* → look at the frame closest to what you are about to draw. This comes before any spec.
-1. `principles/PRINCIPLES.md` — who the expert is, the nine principles, the new-job reference case, the 16-row component acceptance checklist, the vocabulary. **Read in full on every task that touches UI.**
+1. `principles/PRINCIPLES.md` — who the expert is, the ten principles, the new-job reference case, the 16-row component acceptance checklist, the vocabulary. **Read in full on every task that touches UI.**
 2. `principles/EXTENDING.md` — the three tiers, the rule of three, and the **reference read** procedure for screenshots and inspiration. **Read whenever the user shares a screenshot, a Mobbin/Pinterest/Dribbble link, says "something like this", or asks not to stick strictly to the system.**
 3. `tokens/tokens.json` — the machine-readable source of truth for colour, type, spacing, radius, border, elevation, icon, button and grid values. `tokens/DESIGN_TOKENS.md` is the human-readable contract of the same values.
 4. `components/*.md` — one spec per core component (anatomy, states, tokens, behaviour, checks). Read the spec of a component **you are changing or adding**; for a component you are only reusing, the current frame is the reference. Do not read all 45 before every task.
@@ -59,6 +59,8 @@ A row in this table is closed by updating the spec or token to match, never by r
 Do the six-step reference read in `principles/EXTENDING.md` and deliver step 6 (reference and translation side by side, every difference stated as one sentence). Save the screenshot and the read to `references/` with a short `.md`. Do not start drawing or coding before step 4 (tier named).
 
 **Mobbin is source four of five** (*Before you draw a screen*, below): it is reached only for a region the shipped app, `patterns/` and `components/` cannot build, and the plan row says what was tried. When it is reached, **Mobbin is the preferred source of inspiration** (`EXTENDING.md` § Where inspiration comes from): it shows shipped flows with their states, which is the standard of evidence this system holds. Search Mobbin by *flow* (onboarding, check-in, earnings, payout, referral, permissions, offline), prefer worker-side and low-literacy-audience apps, read three apps' versions before translating, save the flow and its read under `references/<app>-<flow>/` (internal only — never published, never traced), then translate. Pinterest and Dribbble are for mood only; nothing structural is borrowed from a screen that never shipped.
+
+**Browse where the design lead can watch.** When asked to look at Pinterest, Dribbble or any website for references, open it in the built-in browser pane of the Claude window and bring the pane forward, so the search is seen as it happens (the lead, 2026-12-11). Never search out of sight and report back afterwards. Mobbin through its connector is the exception; say what was searched.
 
 ## Projects — one project, one boundary
 
