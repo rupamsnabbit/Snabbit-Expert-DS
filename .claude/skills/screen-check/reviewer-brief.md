@@ -10,7 +10,7 @@ usually a review that did not look. Do not edit anything, in Paper, Figma or the
 
 ## Read first
 
-In the repository at `/Users/rupambanik/Downloads/Snabbit-Expert-DS`:
+In this repository (the Snabbit Expert design system; give its path when you fill the brief):
 
 1. `principles/CRAFT.md`, all of it. It is short. It is what review has rejected before, and § 5 is the checklist.
 2. `principles/PRINCIPLES.md`, the section *Who we design for*, then the checks under principles 1, 2, 6 and 10.
