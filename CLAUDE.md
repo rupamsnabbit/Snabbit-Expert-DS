@@ -94,6 +94,7 @@ GOVERNANCE.md   status lifecycle (Proposed → Reconciled → Stable), review st
 CHANGELOG.md    one section per release, Unreleased on top — a line for anything that changes what a designer or engineer must do
 ROADMAP.md      what is done and what is left (components, foundations, patterns, governance) — update in the same commit as the work
 audit/          FIGMA_AUDIT.md — tier classification of every Figma frame · BENCHMARK.md — gaps vs M3/Base/Asphalt · frames.json
+tools/screen_lint/  screen_lint.py — the repeat rejections checked from Paper's own code before a screen is shown (selftest/ is a bad screen on which every check fires); run with the `screen-check` skill, which adds a fresh reviewer
 tools/walkthrough/  a Paper page → a tap-through walkthrough on the Android emulator (walkthrough.py · shell.html · serve.py · open.sh); run with the `walkthrough` skill
 site/           generated documentation site
   build.py               tokens.json + template.html → index.html
@@ -108,6 +109,7 @@ site/           generated documentation site
 ```bash
 bash site/build_all.sh   # rebuild every page: tokens, docs, components, audit — ends with the lint report
 python3 site/lint.py     # spec lint alone; exit 1 on errors (raw hex, off-scale ms, unregistered icons, missing sections, stale pages)
+python3 tools/screen_lint/screen_lint.py page "<Paper page>"   # screen lint: fonts, dots, labels, frame, CTAs, words (Paper open); run through the screen-check skill
 ```
 
 `build_all.sh` runs `site/build.py` (tokens.json → index.html + site/components/*.html), `site/build_doc.py` for each markdown doc, and `site/build_audit.py`. Add new docs/components to `build_all.sh` **and** to the site nav in `site/nav.py`.
@@ -152,6 +154,13 @@ text in turn, and any line whose loss costs her nothing — because the picture,
 already says it, or because she already knows it — stays removed. More than one instruction line, or a numbered list
 of instructions, means the screen is really several screens. A first draft that is "too explanatory" has failed this
 step, not the persona.
+
+**5. Then check, before anyone sees it.** Run the `screen-check` skill on the page: the screen lint
+(`python3 tools/screen_lint/screen_lint.py page "<page>"`), then a fresh reviewer who sees only the screens, their
+source frames and `principles/CRAFT.md`. Fix every lint ERROR; fix or answer every reviewer finding. Show the screens
+with what the check found, what you fixed and what stands. The design lead is never the first to find a system font,
+a middle dot or a third paragraph. A screen shown without the check is shown unfinished; if a half could not run
+(Paper closed, a Figma-only build), say which.
 
 **Why the step and not the instinct.** The Beauty setup-photo screen (2026-09-28,
 `references/setup-photo-text-vs-visual-2026-09-28/`) was drawn with a title, a heading, two numbered instruction

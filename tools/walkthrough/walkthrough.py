@@ -80,8 +80,12 @@ class Paper:
 def find(name):
     """Every page called `name` in the files Paper lists (open first, then recent)."""
     p = Paper()
-    files = p.json("list_files", {"limit": 50})
-    files = files.get("files", files) if isinstance(files, dict) else files
+    try:
+        files = p.json("list_resources", {"limit": 200})     # Paper renamed list_files → list_resources (seen 2026-12-11)
+    except RuntimeError:
+        files = p.json("list_files", {"limit": 50})
+    if isinstance(files, dict): files = next((v for v in files.values() if isinstance(v, list)), [])
+    files = [f for f in files if f.get("type", "file") == "file"]
     hits = []
     for f in files:
         fid = f.get("id") or f.get("fileId")
@@ -90,6 +94,7 @@ def find(name):
         except Exception:
             continue
         for pg in info.get("pages", []):
+            if pg.get("type") == "divider" or "name" not in pg: continue     # dividers between page groups
             if pg["name"].strip().lower() == name.strip().lower():
                 hits.append({"file": fid, "file_name": info.get("fileName"), "page": pg["id"], "page_name": pg["name"]})
     return hits
